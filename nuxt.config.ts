@@ -8,4 +8,8 @@ export default defineNuxtConfig({
     '@vueuse/nuxt',
     '@pinia/nuxt',
   ],
+  components: false, // 禁用自动组件导入
+  css: [
+    '~/assets/css/theme.css',
+  ],
 })

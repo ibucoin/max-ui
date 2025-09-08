@@ -1,7 +1,144 @@
-<template>
-  <div class="text-red-500 border-1">
-    ui template
-  </div>
+<script setup>
+import Button from '@/components/ui/button/Button.vue'
 
-  <div class="i-lucide-person-standing" />
+useHead({
+  title: 'Max UI - 现代化的 Vue 3 组件库',
+})
+</script>
+
+<template>
+  <div class="space-y-8">
+    <!-- 欢迎部分 -->
+    <div class="text-center space-y-4">
+      <h1 class="text-4xl font-bold text-foreground">
+        Max UI
+      </h1>
+      <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+        基于 Vue 3 和 UnoCSS 构建的现代化组件库，提供优雅的设计和出色的开发体验。
+      </p>
+      <div class="flex justify-center gap-4 mt-6">
+        <Button as="a" href="/ui/button" size="lg">
+          开始使用
+        </Button>
+        <Button variant="outline" size="lg">
+          查看文档
+        </Button>
+      </div>
+    </div>
+
+    <!-- 特性介绍 -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+      <div class="p-6 border border-border rounded-lg bg-background">
+        <div class="mb-4">
+          <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div class="i-lucide-zap text-2xl text-primary" />
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-foreground mb-2">
+          高性能
+        </h3>
+        <p class="text-muted-foreground">
+          基于 UnoCSS 的原子化 CSS，按需生成样式，确保最小的打包体积。
+        </p>
+      </div>
+
+      <div class="p-6 border border-border rounded-lg bg-background">
+        <div class="mb-4">
+          <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div class="i-lucide-palette text-2xl text-primary" />
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-foreground mb-2">
+          可定制
+        </h3>
+        <p class="text-muted-foreground">
+          灵活的主题系统，支持 CSS 变量，可以轻松定制颜色和样式。
+        </p>
+      </div>
+
+      <div class="p-6 border border-border rounded-lg bg-background">
+        <div class="mb-4">
+          <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div class="i-lucide-code-2 text-2xl text-primary" />
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-foreground mb-2">
+          TypeScript
+        </h3>
+        <p class="text-muted-foreground">
+          完整的 TypeScript 支持，提供良好的类型安全和开发体验。
+        </p>
+      </div>
+    </div>
+
+    <!-- 快速预览 -->
+    <div class="space-y-4">
+      <h2 class="text-2xl font-semibold text-foreground">
+        组件预览
+      </h2>
+      <div class="p-6 border border-border rounded-lg bg-background">
+        <div class="space-y-6">
+          <!-- Button 组件预览 -->
+          <div>
+            <h3 class="text-lg font-medium text-foreground mb-3">
+              Button 按钮
+            </h3>
+            <div class="flex flex-wrap gap-3">
+              <Button>Default</Button>
+              <Button variant="secondary">
+                Secondary
+              </Button>
+              <Button variant="outline">
+                Outline
+              </Button>
+              <Button variant="ghost">
+                Ghost
+              </Button>
+              <Button variant="destructive">
+                Destructive
+              </Button>
+            </div>
+          </div>
+
+          <!-- 即将推出 -->
+          <div>
+            <h3 class="text-lg font-medium text-foreground mb-3">
+              即将推出
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div class="p-4 border border-dashed border-border rounded-lg text-center">
+                <div class="i-lucide-square text-2xl text-muted-foreground mb-2" />
+                <span class="text-sm text-muted-foreground">Input</span>
+              </div>
+              <div class="p-4 border border-dashed border-border rounded-lg text-center">
+                <div class="i-lucide-credit-card text-2xl text-muted-foreground mb-2" />
+                <span class="text-sm text-muted-foreground">Card</span>
+              </div>
+              <div class="p-4 border border-dashed border-border rounded-lg text-center">
+                <div class="i-lucide-menu text-2xl text-muted-foreground mb-2" />
+                <span class="text-sm text-muted-foreground">Menu</span>
+              </div>
+              <div class="p-4 border border-dashed border-border rounded-lg text-center">
+                <div class="i-lucide-layers text-2xl text-muted-foreground mb-2" />
+                <span class="text-sm text-muted-foreground">Modal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 开始使用 -->
+    <div class="text-center space-y-4 pt-8">
+      <h2 class="text-2xl font-semibold text-foreground">
+        开始探索
+      </h2>
+      <p class="text-muted-foreground">
+        点击左侧导航栏中的组件名称，查看详细的使用示例和 API 文档。
+      </p>
+      <Button as="a" href="/ui/button">
+        查看 Button 组件
+      </Button>
+    </div>
+  </div>
 </template>
