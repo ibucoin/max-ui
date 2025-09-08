@@ -1,6 +1,10 @@
+<script setup>
+import '@unocss/reset/tailwind.css'
+import '~/assets/css/base.css'
+</script>
+
 <template>
   <div>
-    <NuxtRouteAnnouncer />
-    <NuxtWelcome />
+    <NuxtPage />
   </div>
 </template>

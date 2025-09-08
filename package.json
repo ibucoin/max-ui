@@ -18,6 +18,9 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "^5.2.2",
-    "eslint": "^9.35.0"
+    "@iconify-json/lucide": "^1.2.66",
+    "@unocss/nuxt": "^66.5.0",
+    "eslint": "^9.35.0",
+    "unocss": "^66.5.0"
   }
 }
