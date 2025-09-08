@@ -5,5 +5,7 @@ export default defineNuxtConfig({
   ssr: false,
   modules: [
     '@unocss/nuxt',
+    '@vueuse/nuxt',
+    '@pinia/nuxt',
   ],
 })
