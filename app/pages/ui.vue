@@ -40,9 +40,13 @@ useHead({
                     </NuxtLink>
                   </li>
                   <li>
-                    <span class="block px-3 py-2 text-sm text-muted-foreground cursor-not-allowed">
-                      Input (即将推出)
-                    </span>
+                    <NuxtLink
+                      to="/ui/input"
+                      class="block px-3 py-2 text-sm rounded-md transition-colors hover:bg-secondary hover:text-secondary-foreground"
+                      active-class="bg-secondary text-secondary-foreground"
+                    >
+                      Input
+                    </NuxtLink>
                   </li>
                   <li>
                     <span class="block px-3 py-2 text-sm text-muted-foreground cursor-not-allowed">

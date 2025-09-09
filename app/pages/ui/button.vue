@@ -1,5 +1,6 @@
 <script setup>
 import Button from '@/components/ui/button/Button.vue'
+import CodePreview from '@/components/CodePreview.vue'
 
 useHead({
   title: 'Button - Max UI',
@@ -24,12 +25,36 @@ const variantCode = `<!-- 不同变体 -->
   <Button variant="destructive">Destructive<` + `/Button>`
 
 const sizeCode = `<!-- 不同尺寸 -->
-  <Button size="sm">Small<` + `/Button>
-  <Button size="default">Default<` + `/Button>
-  <Button size="lg">Large<` + `/Button>
+<Button size="sm">Small<` + `/Button>
+<Button size="default">Default<` + `/Button>
+<Button size="lg">Large<` + `/Button>
 <Button size="icon">
   <Icon name="lucide:plus" />
-  <` + `/Button>`
+<` + `/Button>`
+
+const iconButtonCode = `<!-- 图标按钮 -->
+<Button size="icon" variant="default">
+  <div class="i-lucide-plus" />
+<` + `/Button>
+<Button size="icon" variant="outline">
+  <div class="i-lucide-search" />
+<` + `/Button>
+<Button size="icon" variant="ghost">
+  <div class="i-lucide-heart" />
+<` + `/Button>
+<Button size="icon" variant="destructive">
+  <div class="i-lucide-trash-2" />
+<` + `/Button>
+
+<!-- 带文字的图标按钮 -->
+<Button variant="default">
+  <div class="i-lucide-download mr-2" />
+  Download
+<` + `/Button>
+<Button variant="outline">
+  <div class="i-lucide-external-link mr-2" />
+  External
+<` + `/Button>`
 </script>
 
 <template>
@@ -49,7 +74,7 @@ const sizeCode = `<!-- 不同尺寸 -->
       <h2 class="text-2xl font-semibold text-foreground">
         基础用法
       </h2>
-      <div class="p-6 border border-border rounded-lg bg-background">
+      <CodePreview :code="codeExample" title="基础用法">
         <div class="flex gap-4">
           <Button>Default Button</Button>
           <Button variant="secondary">
@@ -59,13 +84,7 @@ const sizeCode = `<!-- 不同尺寸 -->
             Outline
           </Button>
         </div>
-      </div>
-      <details class="mt-4">
-        <summary class="cursor-pointer text-sm font-medium text-muted-foreground hover:text-foreground">
-          查看代码
-        </summary>
-        <pre class="mt-2 p-4 bg-muted rounded-md text-sm overflow-x-auto"><code>{{ codeExample }}</code></pre>
-      </details>
+      </CodePreview>
     </section>
 
     <!-- 变体展示 -->
@@ -73,7 +92,7 @@ const sizeCode = `<!-- 不同尺寸 -->
       <h2 class="text-2xl font-semibold text-foreground">
         按钮变体
       </h2>
-      <div class="p-6 border border-border rounded-lg bg-background">
+      <CodePreview :code="variantCode" title="不同变体">
         <div class="flex flex-wrap gap-4">
           <Button variant="default">
             Default
@@ -94,13 +113,7 @@ const sizeCode = `<!-- 不同尺寸 -->
             Destructive
           </Button>
         </div>
-      </div>
-      <details class="mt-4">
-        <summary class="cursor-pointer text-sm font-medium text-muted-foreground hover:text-foreground">
-          查看代码
-        </summary>
-        <pre class="mt-2 p-4 bg-muted rounded-md text-sm overflow-x-auto"><code>{{ variantCode }}</code></pre>
-      </details>
+      </CodePreview>
     </section>
 
     <!-- 尺寸展示 -->
@@ -108,7 +121,7 @@ const sizeCode = `<!-- 不同尺寸 -->
       <h2 class="text-2xl font-semibold text-foreground">
         按钮尺寸
       </h2>
-      <div class="p-6 border border-border rounded-lg bg-background">
+      <CodePreview :code="sizeCode" title="不同尺寸">
         <div class="flex items-center gap-4">
           <Button size="sm">
             Small
@@ -119,15 +132,55 @@ const sizeCode = `<!-- 不同尺寸 -->
           <Button size="lg">
             Large
           </Button>
-          <Button size="icon" class="i-lucide-plus" />
+          <Button size="icon">
+            <div class="i-lucide-plus" />
+          </Button>
         </div>
-      </div>
-      <details class="mt-4">
-        <summary class="cursor-pointer text-sm font-medium text-muted-foreground hover:text-foreground">
-          查看代码
-        </summary>
-        <pre class="mt-2 p-4 bg-muted rounded-md text-sm overflow-x-auto"><code>{{ sizeCode }}</code></pre>
-      </details>
+      </CodePreview>
+    </section>
+
+    <!-- 图标按钮展示 -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-semibold text-foreground">
+        图标按钮
+      </h2>
+      <CodePreview :code="iconButtonCode" title="图标按钮">
+        <div class="space-y-4">
+          <!-- 纯图标按钮 -->
+          <div>
+            <h3 class="text-sm font-medium text-foreground mb-3">纯图标按钮</h3>
+            <div class="flex items-center gap-4">
+              <Button size="icon" variant="default">
+                <div class="i-lucide-plus" />
+              </Button>
+              <Button size="icon" variant="outline">
+                <div class="i-lucide-search" />
+              </Button>
+              <Button size="icon" variant="ghost">
+                <div class="i-lucide-heart" />
+              </Button>
+              <Button size="icon" variant="destructive">
+                <div class="i-lucide-trash-2" />
+              </Button>
+            </div>
+          </div>
+          
+          <!-- 带文字的图标按钮 -->
+          <div>
+            <h3 class="text-sm font-medium text-foreground mb-3">带文字的图标按钮</h3>
+            <div class="flex items-center gap-4">
+              <Button variant="default">
+                <div class="i-lucide-download mr-2" />
+                Download
+              </Button>
+              <Button variant="outline">
+                <div class="i-lucide-external-link mr-2" />
+                External
+              </Button>
+            </div>
+          </div>
+        </div>
+      </CodePreview>
     </section>
 
     <!-- 状态展示 -->
@@ -135,7 +188,9 @@ const sizeCode = `<!-- 不同尺寸 -->
       <h2 class="text-2xl font-semibold text-foreground">
         按钮状态
       </h2>
-      <div class="p-6 border border-border rounded-lg bg-background">
+      <CodePreview code="<Button>Normal</Button>
+<Button disabled>Disabled</Button>
+<Button as='a' href='#' variant='outline'>As Link</Button>" title="不同状态">
         <div class="flex flex-wrap gap-4">
           <Button>
             Normal
@@ -147,7 +202,7 @@ const sizeCode = `<!-- 不同尺寸 -->
             As Link
           </Button>
         </div>
-      </div>
+      </CodePreview>
     </section>
 
     <!-- API 文档 -->

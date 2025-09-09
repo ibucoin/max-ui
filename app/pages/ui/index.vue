@@ -1,5 +1,6 @@
 <script setup>
 import Button from '@/components/ui/button/Button.vue'
+import Input from '@/components/ui/input/Input.vue'
 
 useHead({
   title: 'Max UI - 现代化的 Vue 3 组件库',
@@ -100,16 +101,24 @@ useHead({
             </div>
           </div>
 
+          <!-- Input 组件预览 -->
+          <div>
+            <h3 class="text-lg font-medium text-foreground mb-3">
+              Input 输入框
+            </h3>
+            <div class="flex flex-col gap-3 max-w-sm">
+              <Input placeholder="默认输入框" />
+              <Input size="sm" placeholder="小尺寸输入框" />
+              <Input variant="error" placeholder="错误状态输入框" />
+            </div>
+          </div>
+
           <!-- 即将推出 -->
           <div>
             <h3 class="text-lg font-medium text-foreground mb-3">
               即将推出
             </h3>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div class="p-4 border border-dashed border-border rounded-lg text-center">
-                <div class="i-lucide-square text-2xl text-muted-foreground mb-2" />
-                <span class="text-sm text-muted-foreground">Input</span>
-              </div>
               <div class="p-4 border border-dashed border-border rounded-lg text-center">
                 <div class="i-lucide-credit-card text-2xl text-muted-foreground mb-2" />
                 <span class="text-sm text-muted-foreground">Card</span>

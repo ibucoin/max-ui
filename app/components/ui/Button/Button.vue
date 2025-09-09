@@ -16,26 +16,30 @@ const props = withDefaults(defineProps<ButtonProps>(), {
 const { variant = 'default', size = 'default', as = 'button' } = props
 
 // 借鉴 shadcn-vue 的完整样式定义
-const baseClasses = 'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'
+const baseClasses = 'inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'
 
 const variantClasses = {
-  default: 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90',
-  destructive: 'bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90',
-  outline: 'border border-border bg-background shadow-sm hover:bg-secondary hover:text-secondary-foreground',
-  secondary: 'bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80',
-  ghost: 'hover:bg-secondary hover:text-secondary-foreground',
+  default: 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 rounded-md',
+  destructive: 'bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 rounded-md',
+  outline: 'border border-border bg-background shadow-sm hover:bg-secondary hover:text-secondary-foreground rounded-md',
+  secondary: 'bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80 rounded-md',
+  ghost: 'hover:bg-secondary hover:text-secondary-foreground rounded-md',
   link: 'text-primary underline-offset-4 hover:underline',
 }
 
 const sizeClasses = {
   default: 'h-9 px-4 py-2',
-  sm: 'h-8 rounded-md px-3',
-  lg: 'h-10 rounded-md px-6',
+  sm: 'h-8 px-3',
+  lg: 'h-10 px-6',
   icon: 'h-9 w-9',
 }
 
 // 简单的类名组合函数
 function getButtonClasses() {
+  // link 变体不使用尺寸样式
+  if (variant === 'link') {
+    return `${baseClasses} ${variantClasses[variant]}`
+  }
   return `${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]}`
 }
 </script>
