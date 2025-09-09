@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import Button from '@/components/ui/button/Button.vue'
 import Dialog from '@/components/ui/dialog/Dialog.vue'
 import Input from '@/components/ui/input/Input.vue'
+import Select from '@/components/ui/select/Select.vue'
 
 const dialogPreview = ref(false)
 
@@ -114,6 +115,23 @@ useHead({
               <Input placeholder="默认输入框" />
               <Input size="sm" placeholder="小尺寸输入框" />
               <Input variant="error" placeholder="错误状态输入框" />
+            </div>
+          </div>
+
+          <!-- Select 组件预览 -->
+          <div>
+            <h3 class="text-lg font-medium text-foreground mb-3">
+              Select 选择器
+            </h3>
+            <div class="max-w-sm">
+              <Select
+                :options="[
+                  { label: '苹果', value: 'apple' },
+                  { label: '香蕉', value: 'banana' },
+                  { label: '橙子', value: 'orange' },
+                ]"
+                placeholder="请选择水果"
+              />
             </div>
           </div>
 
