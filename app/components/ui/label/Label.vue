@@ -25,4 +25,3 @@ function getLabelClasses() {
     <slot />
   </label>
 </template>
-

@@ -1,6 +1,10 @@
 <script setup>
+import { ref } from 'vue'
 import Button from '@/components/ui/button/Button.vue'
+import Dialog from '@/components/ui/dialog/Dialog.vue'
 import Input from '@/components/ui/input/Input.vue'
+
+const dialogPreview = ref(false)
 
 useHead({
   title: 'Max UI - 现代化的 Vue 3 组件库',
@@ -113,6 +117,44 @@ useHead({
             </div>
           </div>
 
+          <!-- Dialog 组件预览 -->
+          <div>
+            <h3 class="text-lg font-medium text-foreground mb-3">
+              Dialog 对话框
+            </h3>
+            <div class="flex flex-wrap gap-3">
+              <Dialog
+                v-model="dialogPreview"
+                title="组件预览"
+                description="这是一个 Dialog 组件的简单预览示例"
+                size="sm"
+              >
+                <template #trigger="{ open }">
+                  <Button variant="outline" @click="open">
+                    打开对话框
+                  </Button>
+                </template>
+
+                <p class="text-sm text-muted-foreground">
+                  Dialog 组件支持多种尺寸、变体和自定义选项，非常灵活易用。
+                </p>
+
+                <template #footer>
+                  <Button variant="secondary" @click="dialogPreview = false">
+                    取消
+                  </Button>
+                  <Button @click="dialogPreview = false">
+                    确定
+                  </Button>
+                </template>
+              </Dialog>
+
+              <Button as="a" href="/ui/dialog" variant="ghost" size="sm">
+                查看更多示例 →
+              </Button>
+            </div>
+          </div>
+
           <!-- 即将推出 -->
           <div>
             <h3 class="text-lg font-medium text-foreground mb-3">
@@ -128,8 +170,8 @@ useHead({
                 <span class="text-sm text-muted-foreground">Menu</span>
               </div>
               <div class="p-4 border border-dashed border-border rounded-lg text-center">
-                <div class="i-lucide-layers text-2xl text-muted-foreground mb-2" />
-                <span class="text-sm text-muted-foreground">Modal</span>
+                <div class="i-lucide-table text-2xl text-muted-foreground mb-2" />
+                <span class="text-sm text-muted-foreground">Table</span>
               </div>
             </div>
           </div>
@@ -145,9 +187,14 @@ useHead({
       <p class="text-muted-foreground">
         点击左侧导航栏中的组件名称，查看详细的使用示例和 API 文档。
       </p>
-      <Button as="a" href="/ui/button">
-        查看 Button 组件
-      </Button>
+      <div class="flex gap-4 justify-center">
+        <Button as="a" href="/ui/button">
+          查看 Button 组件
+        </Button>
+        <Button as="a" href="/ui/dialog" variant="outline">
+          查看 Dialog 组件
+        </Button>
+      </div>
     </div>
   </div>
 </template>

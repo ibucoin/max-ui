@@ -19,22 +19,20 @@ function setActiveTab(tab: string) {
     <div class="border-b border-border bg-muted/30">
       <div class="flex">
         <button
-          :class="[
-            'px-4 py-2 text-sm font-medium border-b-2 transition-colors',
+          class="px-4 py-2 text-sm font-medium border-b-2 transition-colors" :class="[
             activeTab === 'preview'
               ? 'border-primary text-primary bg-background'
-              : 'border-transparent text-muted-foreground hover:text-foreground'
+              : 'border-transparent text-muted-foreground hover:text-foreground',
           ]"
           @click="setActiveTab('preview')"
         >
           Preview
         </button>
         <button
-          :class="[
-            'px-4 py-2 text-sm font-medium border-b-2 transition-colors',
+          class="px-4 py-2 text-sm font-medium border-b-2 transition-colors" :class="[
             activeTab === 'code'
               ? 'border-primary text-primary bg-background'
-              : 'border-transparent text-muted-foreground hover:text-foreground'
+              : 'border-transparent text-muted-foreground hover:text-foreground',
           ]"
           @click="setActiveTab('code')"
         >
@@ -72,4 +70,3 @@ code {
   font-family: inherit;
 }
 </style>
-
