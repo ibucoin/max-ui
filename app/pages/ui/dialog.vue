@@ -26,6 +26,7 @@ const sizeLgDialog = ref(false)
 const sizeXlDialog = ref(false)
 const sizeFullDialog = ref(false)
 const sizeFullscreenDialog = ref(false)
+const imageDialog = ref(false)
 
 // 连续对话框状态
 const sequentialDialog1 = ref(false)
@@ -335,6 +336,74 @@ const startAutoChain = useAutoChain(
     </template>
   </Dialog>
 </template>`
+
+const imageDialogCode = `<!-- 背景图片弹窗 - 使用 custom 属性 -->
+<script setup>
+const imageDialog = ref(false)
+<\/script>
+
+<template>
+  <Dialog 
+    v-model="imageDialog" 
+    custom
+    size="md"
+  >
+    <template #trigger="{ open }">
+      <Button @click="open">背景图片弹窗</Button>
+    </template>
+    
+    <!-- 方式1: 完全自定义背景，右上角关闭 -->
+    <div class="relative w-full h-80 bg-gradient-to-br from-purple-400 via-pink-500 to-red-500 rounded-lg overflow-hidden">
+      <!-- 替换为真实图片: style="background-image: url('/your-image.jpg')" -->
+      <div class="absolute inset-0 bg-cover bg-center"></div>
+      
+      <!-- 内容区域 -->
+      <div class="relative z-10 p-6 h-full flex flex-col justify-center text-white text-center">
+        <h3 class="text-xl font-bold mb-2">自定义标题</h3>
+        <p class="text-sm opacity-90">自定义内容</p>
+      </div>
+      
+      <!-- 关闭按钮 - 右上角 -->
+      <button 
+        @click="close"
+        class="absolute top-4 right-4 w-8 h-8 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    
+    <!-- 方式2: 底部按钮布局（注释上面的div，使用这个） -->
+    <!-- 
+    <div class="relative w-full bg-white rounded-lg overflow-hidden shadow-xl">
+      <div class="h-64 bg-gradient-to-r from-blue-400 to-purple-500 bg-cover bg-center relative">
+        <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+          <div class="text-center text-white">
+            <h3 class="text-2xl font-bold mb-2">标题</h3>
+            <p class="text-lg">副标题</p>
+          </div>
+        </div>
+      </div>
+      <div class="p-4 bg-white">
+        <Button @click="close" class="w-full" variant="outline">
+          关闭
+        </Button>
+      </div>
+    </div>
+    -->
+  </Dialog>
+</template>
+
+<!-- 样式定制说明 -->
+<!-- 
+✨ 使用 custom 属性，Dialog 自动移除所有默认样式
+1. 背景颜色: 修改 bg-gradient-to-br from-purple-400 via-pink-500 to-red-500
+2. 背景图片: 添加 style="background-image: url('/path/to/image.jpg')"
+3. 关闭按钮位置: 修改 absolute 的定位类，如 top-4 right-4 改为 bottom-4 left-4
+4. 关闭按钮样式: 修改 bg-white/20 等颜色类
+5. 关闭事件: 使用插槽提供的 close 函数
+-->`
 </script>
 
 <template>
@@ -1060,6 +1129,57 @@ const startAutoChain = useAutoChain(
               </template>
             </Dialog>
           </div>
+        </CodePreview>
+      </section>
+
+      <!-- 背景图片弹窗演示 -->
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-xl font-semibold">
+            背景图片弹窗
+          </h2>
+          <p class="text-sm text-muted-foreground mt-2">
+            通过插槽自定义实现背景图片弹窗，可自定义背景和关闭按钮位置
+          </p>
+        </div>
+
+        <CodePreview :code="imageDialogCode">
+          <Dialog
+            v-model="imageDialog"
+            custom
+            size="md"
+          >
+            <template #trigger="{ open }">
+              <Button @click="open">
+                背景图片弹窗
+              </Button>
+            </template>
+
+            <template #default="{ close }">
+              <!-- 自定义背景图片容器 -->
+              <div class="relative w-full h-80 bg-gradient-to-br from-purple-400 via-pink-500 to-red-500 rounded-lg overflow-hidden">
+                <!-- 内容区域 -->
+                <div class="relative z-10 p-6 h-full flex flex-col justify-center text-white text-center">
+                  <h3 class="text-xl font-bold mb-2">
+                    自定义标题
+                  </h3>
+                  <p class="text-sm opacity-90">
+                    自定义内容
+                  </p>
+                </div>
+
+                <!-- 关闭按钮 - 右上角 -->
+                <button
+                  class="absolute top-4 right-4 w-8 h-8 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors"
+                  @click="close"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </template>
+          </Dialog>
         </CodePreview>
       </section>
     </div>

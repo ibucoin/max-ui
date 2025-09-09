@@ -13,6 +13,7 @@ interface DialogProps {
   closeOnEscape?: boolean
   persistent?: boolean
   class?: string
+  custom?: boolean  // 自定义模式，移除所有默认样式
 }
 
 const props = withDefaults(defineProps<DialogProps>(), {
@@ -23,6 +24,7 @@ const props = withDefaults(defineProps<DialogProps>(), {
   closeOnOverlayClick: true,
   closeOnEscape: true,
   persistent: false,
+  custom: false,
 })
 
 const emits = defineEmits<{
@@ -41,6 +43,11 @@ const previousActiveElement = ref<Element | null>(null)
 const overlayClasses = 'fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 transition-all duration-300'
 
 const contentClasses = computed(() => {
+  // 自定义模式，只保留基本的定位和动画
+  if (props.custom) {
+    return `fixed left-[50%] top-[50%] z-[51] translate-x-[-50%] translate-y-[-50%] duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] transition-all ${props.class || ''}`
+  }
+
   // 全屏模式有不同的定位和样式
   const isFullscreen = props.size === 'fullscreen'
 
@@ -182,54 +189,62 @@ onUnmounted(() => {
           :aria-labelledby="title ? 'dialog-title' : undefined"
           :aria-describedby="description ? 'dialog-description' : undefined"
         >
-          <!-- 关闭按钮 -->
-          <button
-            v-if="showCloseButton"
-            class="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none"
-            aria-label="关闭"
-            @click="closeDialog"
-          >
-            <svg
-              class="h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-
-          <!-- 自定义头部或默认头部 -->
-          <slot name="header">
-            <div v-if="title || description" class="flex flex-col space-y-1.5 text-center sm:text-left">
-              <h2
-                v-if="title"
-                id="dialog-title"
-                class="text-lg font-semibold leading-none tracking-tight"
-                :class="{
-                  'text-destructive': variant === 'destructive',
-                  'text-yellow-600': variant === 'warning',
-                }"
-              >
-                {{ title }}
-              </h2>
-              <p
-                v-if="description"
-                id="dialog-description"
-                class="text-sm text-muted-foreground"
-              >
-                {{ description }}
-              </p>
-            </div>
-          </slot>
-
-          <!-- 主内容 -->
-          <div class="flex-1">
+          <!-- 自定义模式：只渲染插槽内容 -->
+          <template v-if="custom">
             <slot :close="closeDialog" />
-          </div>
+          </template>
 
-          <!-- 底部插槽 -->
-          <slot name="footer" :close="closeDialog" />
+          <!-- 默认模式：标准布局 -->
+          <template v-else>
+            <!-- 关闭按钮 -->
+            <button
+              v-if="showCloseButton"
+              class="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none"
+              aria-label="关闭"
+              @click="closeDialog"
+            >
+              <svg
+                class="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+
+            <!-- 自定义头部或默认头部 -->
+            <slot name="header">
+              <div v-if="title || description" class="flex flex-col space-y-1.5 text-center sm:text-left">
+                <h2
+                  v-if="title"
+                  id="dialog-title"
+                  class="text-lg font-semibold leading-none tracking-tight"
+                  :class="{
+                    'text-destructive': variant === 'destructive',
+                    'text-yellow-600': variant === 'warning',
+                  }"
+                >
+                  {{ title }}
+                </h2>
+                <p
+                  v-if="description"
+                  id="dialog-description"
+                  class="text-sm text-muted-foreground"
+                >
+                  {{ description }}
+                </p>
+              </div>
+            </slot>
+
+            <!-- 主内容 -->
+            <div class="flex-1">
+              <slot :close="closeDialog" />
+            </div>
+
+            <!-- 底部插槽 -->
+            <slot name="footer" :close="closeDialog" />
+          </template>
         </div>
       </div>
     </Teleport>
