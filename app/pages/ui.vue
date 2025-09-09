@@ -67,6 +67,15 @@ useHead({
                     </NuxtLink>
                   </li>
                   <li>
+                    <NuxtLink
+                      to="/ui/badge"
+                      class="block px-3 py-2 text-sm rounded-md transition-colors hover:bg-secondary hover:text-secondary-foreground"
+                      active-class="bg-secondary text-secondary-foreground"
+                    >
+                      Badge
+                    </NuxtLink>
+                  </li>
+                  <li>
                     <span class="block px-3 py-2 text-sm text-muted-foreground cursor-not-allowed">
                       Card (即将推出)
                     </span>
