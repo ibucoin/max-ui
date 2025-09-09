@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useVModel } from '@vueuse/core'
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 
 interface DialogProps {
   modelValue?: boolean
@@ -38,15 +38,15 @@ const contentRef = ref<HTMLElement>()
 const previousActiveElement = ref<Element | null>(null)
 
 // 样式计算
-const overlayClasses = 'fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0'
+const overlayClasses = 'fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 transition-all duration-300'
 
 const contentClasses = computed(() => {
   // 全屏模式有不同的定位和样式
   const isFullscreen = props.size === 'fullscreen'
 
   const baseClasses = isFullscreen
-    ? 'fixed inset-0 z-50 grid gap-4 bg-background p-6 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0'
-    : 'fixed left-[50%] top-[50%] z-50 grid translate-x-[-50%] translate-y-[-50%] gap-4 border border-border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] rounded-lg'
+    ? 'fixed inset-0 z-[51] grid gap-4 bg-background p-6 duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 transition-all'
+    : 'fixed left-[50%] top-[50%] z-[51] grid translate-x-[-50%] translate-y-[-50%] gap-4 border border-border bg-background p-6 shadow-lg duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] rounded-lg transition-all'
 
   const sizeClasses = {
     sm: 'w-full max-w-sm',
@@ -130,14 +130,23 @@ watch(open, async (isOpen) => {
   }
   else {
     emits('close')
-    document.removeEventListener('keydown', handleKeydown)
-    document.removeEventListener('keydown', trapFocus)
-    document.body.style.overflow = ''
 
-    // 恢复之前的焦点
-    if (previousActiveElement.value instanceof HTMLElement) {
-      previousActiveElement.value.focus()
-    }
+    // 延迟移除事件监听器，确保动画完成
+    setTimeout(() => {
+      document.removeEventListener('keydown', handleKeydown)
+      document.removeEventListener('keydown', trapFocus)
+
+      // 检查是否还有其他对话框打开，如果没有则恢复页面滚动
+      const otherDialogs = document.querySelectorAll('[role="dialog"]')
+      if (otherDialogs.length <= 1) {
+        document.body.style.overflow = ''
+      }
+
+      // 恢复之前的焦点
+      if (previousActiveElement.value instanceof HTMLElement) {
+        previousActiveElement.value.focus()
+      }
+    }, 300) // 与CSS动画时间匹配
   }
 })
 
