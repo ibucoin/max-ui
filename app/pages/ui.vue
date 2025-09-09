@@ -59,11 +59,11 @@ useHead({
                   </li>
                   <li>
                     <NuxtLink
-                      to="/ui/message-box"
+                      to="/ui/alert-dialog"
                       class="block px-3 py-2 text-sm rounded-md transition-colors hover:bg-secondary hover:text-secondary-foreground"
                       active-class="bg-secondary text-secondary-foreground"
                     >
-                      MessageBox
+                      Alert Dialog
                     </NuxtLink>
                   </li>
                   <li>
