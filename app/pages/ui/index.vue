@@ -5,9 +5,11 @@ import Dialog from '@/components/ui/dialog/Dialog.vue'
 import Input from '@/components/ui/input/Input.vue'
 import Select from '@/components/ui/select/Select.vue'
 import Tabs from '@/components/ui/tabs/Tabs.vue'
+import Panel from '@/components/ui/panel/Panel.vue'
 
 const dialogPreview = ref(false)
 const activeTab = ref('tab1')
+const activePanel = ref('overview')
 
 useHead({
   title: 'Max UI - 现代化的 Vue 3 组件库',
@@ -163,6 +165,31 @@ useHead({
                   </div>
                 </template>
               </Tabs>
+            </div>
+          </div>
+
+          <!-- Panel 组件预览 -->
+          <div>
+            <h3 class="text-lg font-medium text-foreground mb-3">
+              Panel 面板
+            </h3>
+            <div class="max-w-sm">
+              <Panel 
+                v-model="activePanel"
+                :items="[
+                  { value: 'overview', label: '概览' },
+                  { value: 'details', label: '详情' },
+                ]"
+              >
+                <template #default="{ activePanel }">
+                  <div v-if="activePanel === 'overview'" class="p-3 text-sm text-muted-foreground">
+                    概览内容
+                  </div>
+                  <div v-if="activePanel === 'details'" class="p-3 text-sm text-muted-foreground">
+                    详情内容
+                  </div>
+                </template>
+              </Panel>
             </div>
           </div>
 
