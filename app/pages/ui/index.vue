@@ -6,6 +6,7 @@ import Input from '@/components/ui/input/Input.vue'
 import Select from '@/components/ui/select/Select.vue'
 import Tabs from '@/components/ui/tabs/Tabs.vue'
 import Panel from '@/components/ui/panel/Panel.vue'
+import { Card } from '@/components/ui/card'
 
 const dialogPreview = ref(false)
 const activeTab = ref('tab1')
@@ -193,6 +194,35 @@ useHead({
             </div>
           </div>
 
+          <!-- Card 组件预览 -->
+          <div>
+            <h3 class="text-lg font-medium text-foreground mb-3">
+              Card 卡片
+            </h3>
+            <div class="max-w-sm">
+              <Card>
+                <div class="p-6">
+                  <h3 class="text-2xl font-semibold leading-none tracking-tight mb-2">
+                    项目统计
+                  </h3>
+                  <p class="text-sm text-muted-foreground mb-4">
+                    本月数据概览
+                  </p>
+                  <div class="space-y-2">
+                    <div class="flex justify-between">
+                      <span class="text-sm">总项目</span>
+                      <span class="text-sm font-medium">12</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-sm">已完成</span>
+                      <span class="text-sm font-medium">8</span>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+
           <!-- Dialog 组件预览 -->
           <div>
             <h3 class="text-lg font-medium text-foreground mb-3">
@@ -236,11 +266,7 @@ useHead({
             <h3 class="text-lg font-medium text-foreground mb-3">
               即将推出
             </h3>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div class="p-4 border border-dashed border-border rounded-lg text-center">
-                <div class="i-lucide-credit-card text-2xl text-muted-foreground mb-2" />
-                <span class="text-sm text-muted-foreground">Card</span>
-              </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
               <div class="p-4 border border-dashed border-border rounded-lg text-center">
                 <div class="i-lucide-menu text-2xl text-muted-foreground mb-2" />
                 <span class="text-sm text-muted-foreground">Menu</span>
@@ -248,6 +274,10 @@ useHead({
               <div class="p-4 border border-dashed border-border rounded-lg text-center">
                 <div class="i-lucide-table text-2xl text-muted-foreground mb-2" />
                 <span class="text-sm text-muted-foreground">Table</span>
+              </div>
+              <div class="p-4 border border-dashed border-border rounded-lg text-center">
+                <div class="i-lucide-layout text-2xl text-muted-foreground mb-2" />
+                <span class="text-sm text-muted-foreground">Layout</span>
               </div>
             </div>
           </div>
