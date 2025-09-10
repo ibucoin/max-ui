@@ -4,8 +4,10 @@ import Button from '@/components/ui/button/Button.vue'
 import Dialog from '@/components/ui/dialog/Dialog.vue'
 import Input from '@/components/ui/input/Input.vue'
 import Select from '@/components/ui/select/Select.vue'
+import Tabs from '@/components/ui/tabs/Tabs.vue'
 
 const dialogPreview = ref(false)
+const activeTab = ref('tab1')
 
 useHead({
   title: 'Max UI - 现代化的 Vue 3 组件库',
@@ -124,7 +126,7 @@ useHead({
               Select 选择器
             </h3>
             <div class="max-w-sm">
-              <Select
+              <Select 
                 :options="[
                   { label: '苹果', value: 'apple' },
                   { label: '香蕉', value: 'banana' },
@@ -132,6 +134,35 @@ useHead({
                 ]"
                 placeholder="请选择水果"
               />
+            </div>
+          </div>
+
+          <!-- Tabs 组件预览 -->
+          <div>
+            <h3 class="text-lg font-medium text-foreground mb-3">
+              Tabs 标签页
+            </h3>
+            <div class="max-w-sm">
+              <Tabs 
+                v-model="activeTab"
+                :tabs="[
+                  { value: 'tab1', label: 'Tab 1' },
+                  { value: 'tab2', label: 'Tab 2' },
+                  { value: 'tab3', label: 'Tab 3' },
+                ]"
+              >
+                <template #default="{ activeTab }">
+                  <div v-if="activeTab === 'tab1'" class="p-3 text-sm text-muted-foreground">
+                    Tab 1 内容
+                  </div>
+                  <div v-if="activeTab === 'tab2'" class="p-3 text-sm text-muted-foreground">
+                    Tab 2 内容
+                  </div>
+                  <div v-if="activeTab === 'tab3'" class="p-3 text-sm text-muted-foreground">
+                    Tab 3 内容
+                  </div>
+                </template>
+              </Tabs>
             </div>
           </div>
 
