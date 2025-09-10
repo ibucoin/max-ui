@@ -13,6 +13,8 @@ const activeStaticTab = ref('static1')
 const activeCallbackTab = ref('users')
 const activeUnderlineTab = ref('home')
 const activeCustomTab = ref('custom1')
+const activeScrollableTab = ref('tab1')
+const activeMobileTab = ref('home')
 const currentData = ref(null)
 const isLoading = ref(false)
 
@@ -50,6 +52,24 @@ const underlineTabs = [
   { value: 'home', label: '首页' },
   { value: 'about', label: '关于' },
   { value: 'contact', label: '联系' },
+]
+
+const scrollableTabs = [
+  { value: 'tab1', label: '标签1' },
+  { value: 'tab2', label: '标签2' },
+  { value: 'tab3', label: '标签3' },
+  { value: 'tab4', label: '标签4' },
+  { value: 'tab5', label: '标签5' },
+  { value: 'tab6', label: '标签6' },
+  { value: 'tab7', label: '标签7' },
+  { value: 'tab8', label: '标签8' },
+  { value: 'tab9', label: '标签9' },
+  { value: 'tab10', label: '标签10' },
+]
+
+const mobileTabs = [
+  { value: 'home', label: '首页' },
+  { value: 'profile', label: '我的' },
 ]
 
 
@@ -467,6 +487,72 @@ const tabs = [
     </template>
   </Tabs>
 <` + `/template>`
+
+const scrollableCode = `<script setup>
+import { ref } from 'vue'
+import { Tabs } from '@/components/ui/tabs'
+
+const activeTab = ref('tab1')
+const activeMobileTab = ref('home')
+
+// 少量标签（移动端不滚动）
+const mobileTabs = [
+  { value: 'home', label: '首页' },
+  { value: 'profile', label: '我的' },
+]
+
+// 多个标签（自动启用滚动）
+const manyTabs = [
+  { value: 'tab1', label: '标签1' },
+  { value: 'tab2', label: '标签2' },
+  { value: 'tab3', label: '标签3' },
+  { value: 'tab4', label: '标签4' },
+  { value: 'tab5', label: '标签5' },
+  { value: 'tab6', label: '标签6' },
+  { value: 'tab7', label: '标签7' },
+  { value: 'tab8', label: '标签8' },
+  { value: 'tab9', label: '标签9' },
+  { value: 'tab10', label: '标签10' },
+]
+<` + `/script>
+
+<template>
+  <!-- 移动端少量标签（不滚动，居中显示） -->
+  <Tabs v-model="activeMobileTab" :tabs="mobileTabs" class="w-full">
+    <template #default="{ activeTab }">
+      <div class="p-4 border border-border rounded-md">
+        <h3 class="text-lg font-medium mb-2">当前标签: {{ activeTab }}</h3>
+        <p class="text-sm text-muted-foreground">
+          移动端只有 2 个标签时，标签会居中显示，不启用滚动。
+        </p>
+      </div>
+    </template>
+  </Tabs>
+  
+  <!-- 自动检测：标签数量 > 4 时启用滚动 -->
+  <Tabs v-model="activeTab" :tabs="manyTabs" class="w-full">
+    <template #default="{ activeTab }">
+      <div class="p-4 border border-border rounded-md">
+        <h3 class="text-lg font-medium mb-2">当前标签: {{ activeTab }}</h3>
+        <p class="text-sm text-muted-foreground">
+          标签数量超过 4 个时自动启用滚动。
+        </p>
+      </div>
+    </template>
+  </Tabs>
+  
+  <!-- 手动控制滚动 -->
+  <Tabs v-model="activeTab" :tabs="manyTabs" :scrollable="true" class="w-full">
+    <template #default="{ activeTab }">
+      <div class="p-4 border border-border rounded-md">
+        <h3 class="text-lg font-medium mb-2">当前标签: {{ activeTab }}</h3>
+        <p class="text-sm text-muted-foreground">
+          通过 scrollable="true" 强制启用滚动。
+        </p>
+      </div>
+    </template>
+  </Tabs>
+<` + `/template>`
 </script>
 
 <template>
@@ -778,6 +864,79 @@ const tabs = [
       </CodePreview>
     </section>
 
+    <!-- 移动端滚动支持 -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-semibold text-foreground">
+        移动端滚动支持（自动检测）
+      </h2>
+      <p class="text-muted-foreground">
+        组件会自动检测移动端（屏幕宽度 < 768px）或标签数量超过 4 个时启用水平滚动。也可以通过 <code class="px-1 py-0.5 bg-muted rounded">scrollable</code> 属性手动控制。
+      </p>
+      <CodePreview :code="scrollableCode" title="移动端滚动演示">
+        <div class="space-y-6">
+          <!-- 移动端少量标签（不滚动） -->
+          <div>
+            <h3 class="text-sm font-medium mb-3">移动端少量标签（不滚动，居中显示）</h3>
+            <Tabs v-model="activeMobileTab" :tabs="mobileTabs" class="w-full">
+              <template #default="{ activeTab }">
+                <div class="p-4 border border-border rounded-md">
+                  <h3 class="text-lg font-medium mb-2">当前标签: {{ activeTab }}</h3>
+                  <p class="text-sm text-muted-foreground">
+                    移动端只有 2 个标签时，标签会居中显示，不启用滚动。
+                  </p>
+                </div>
+              </template>
+            </Tabs>
+          </div>
+          
+          <!-- 自动检测（标签数量 > 4） -->
+          <div>
+            <h3 class="text-sm font-medium mb-3">自动检测（标签数量 > 4）</h3>
+            <Tabs v-model="activeScrollableTab" :tabs="scrollableTabs" class="w-full">
+              <template #default="{ activeTab }">
+                <div class="p-4 border border-border rounded-md">
+                  <h3 class="text-lg font-medium mb-2">当前标签: {{ activeTab }}</h3>
+                  <p class="text-sm text-muted-foreground">
+                    标签数量超过 4 个时自动启用滚动。
+                  </p>
+                </div>
+              </template>
+            </Tabs>
+          </div>
+          
+          <!-- 手动控制滚动 -->
+          <div>
+            <h3 class="text-sm font-medium mb-3">手动控制滚动</h3>
+            <Tabs v-model="activeScrollableTab" :tabs="scrollableTabs" :scrollable="true" class="w-full">
+              <template #default="{ activeTab }">
+                <div class="p-4 border border-border rounded-md">
+                  <h3 class="text-lg font-medium mb-2">当前标签: {{ activeTab }}</h3>
+                  <p class="text-sm text-muted-foreground">
+                    通过 <code class="px-1 py-0.5 bg-muted rounded">scrollable="true"</code> 强制启用滚动。
+                  </p>
+                </div>
+              </template>
+            </Tabs>
+          </div>
+          
+          <!-- 底部横条样式，自动检测 -->
+          <div>
+            <h3 class="text-sm font-medium mb-3">底部横条样式（自动检测）</h3>
+            <Tabs v-model="activeScrollableTab" :tabs="scrollableTabs" variant="underline" class="w-full">
+              <template #default="{ activeTab }">
+                <div class="p-4 border border-border rounded-md">
+                  <h3 class="text-lg font-medium mb-2">当前标签: {{ activeTab }}</h3>
+                  <p class="text-sm text-muted-foreground">
+                    底部横条样式也支持自动检测。
+                  </p>
+                </div>
+              </template>
+            </Tabs>
+          </div>
+        </div>
+      </CodePreview>
+    </section>
+
     <!-- 特性展示 -->
     <section class="space-y-4">
       <h2 class="text-2xl font-semibold text-foreground">
@@ -875,6 +1034,12 @@ const tabs = [
                 <td class="px-4 py-3 text-sm text-muted-foreground">boolean</td>
                 <td class="px-4 py-3 text-sm text-muted-foreground">false</td>
                 <td class="px-4 py-3 text-sm text-muted-foreground">是否处于加载状态（禁用所有标签）</td>
+              </tr>
+              <tr class="border-t border-border">
+                <td class="px-4 py-3 text-sm">scrollable</td>
+                <td class="px-4 py-3 text-sm text-muted-foreground">boolean?</td>
+                <td class="px-4 py-3 text-sm text-muted-foreground">undefined</td>
+                <td class="px-4 py-3 text-sm text-muted-foreground">是否启用水平滚动。undefined 时自动检测（移动端或标签数 > 4）</td>
               </tr>
               <tr class="border-t border-border">
                 <td class="px-4 py-3 text-sm">class</td>
