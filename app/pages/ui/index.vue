@@ -9,10 +9,23 @@ import Panel from '@/components/ui/panel/Panel.vue'
 import { Card } from '@/components/ui/card'
 import { InfiniteScroll } from '@/components/ui/infinite-scroll'
 import Loading from '@/components/ui/loading/Loading.vue'
+import Form from '@/components/ui/form/Form.vue'
+import FormItem from '@/components/ui/form/FormItem.vue'
 
 const dialogPreview = ref(false)
 const activeTab = ref('tab1')
 const activePanel = ref('overview')
+
+// 表单数据
+const formData = ref({
+  name: '',
+  email: '',
+})
+
+const validationRules = {
+  name: { required: true, message: '请输入姓名' },
+  email: { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: '请输入有效邮箱' },
+}
 
 useHead({
   title: 'Max UI - 现代化的 Vue 3 组件库',
@@ -313,6 +326,45 @@ useHead({
               <Button as="a" href="/ui/dialog" variant="ghost" size="sm">
                 查看更多示例 →
               </Button>
+            </div>
+          </div>
+
+          <!-- Form 组件预览 -->
+          <div>
+            <h3 class="text-lg font-medium text-foreground mb-3">
+              Form 表单
+            </h3>
+            <div class="max-w-sm">
+              <Form
+                v-model="formData"
+                :validation-rules="validationRules"
+                @submit="() => {}"
+              >
+                <FormItem name="name" label="姓名" required>
+                  <template #default="{ handleChange, handleBlur }">
+                    <Input
+                      :model-value="formData.name"
+                      @update:model-value="(value) => handleChange(value)"
+                      @blur="handleBlur"
+                      placeholder="请输入姓名"
+                    />
+                  </template>
+                </FormItem>
+                <FormItem name="email" label="邮箱" required>
+                  <template #default="{ handleChange, handleBlur }">
+                    <Input
+                      :model-value="formData.email"
+                      @update:model-value="(value) => handleChange(value)"
+                      @blur="handleBlur"
+                      type="email"
+                      placeholder="请输入邮箱"
+                    />
+                  </template>
+                </FormItem>
+                <Button type="submit" class="w-full" size="sm">
+                  提交
+                </Button>
+              </Form>
             </div>
           </div>
 

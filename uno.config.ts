@@ -10,6 +10,13 @@ export default defineConfig({
       },
     }),
   ],
+  // 提高 CSS 优先级
+  shortcuts: {
+    // 确保 Button 相关类有足够优先级
+    'btn-primary': 'bg-primary text-primary-foreground hover:bg-primary/90',
+    'btn-secondary': 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
+    'btn-destructive': 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
+  },
   content: {
     filesystem: [
       'app/**/*.{vue,js,ts}',

@@ -138,6 +138,15 @@ useHead({
                       Loading
                     </NuxtLink>
                   </li>
+                  <li>
+                    <NuxtLink
+                      to="/ui/form"
+                      class="block px-3 py-2 text-sm rounded-md transition-colors hover:bg-secondary hover:text-secondary-foreground"
+                      active-class="bg-secondary text-secondary-foreground"
+                    >
+                      Form
+                    </NuxtLink>
+                  </li>
                 </ul>
               </div>
 

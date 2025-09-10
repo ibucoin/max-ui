@@ -3,6 +3,7 @@ import type { HTMLAttributes } from 'vue'
 
 interface LabelProps {
   for?: string
+  required?: boolean
   class?: HTMLAttributes['class']
 }
 
@@ -23,5 +24,6 @@ function getLabelClasses() {
     v-bind="$attrs"
   >
     <slot />
+    <span v-if="required" class="text-red-500 ml-1">*</span>
   </label>
 </template>
