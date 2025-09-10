@@ -7,6 +7,7 @@ import Select from '@/components/ui/select/Select.vue'
 import Tabs from '@/components/ui/tabs/Tabs.vue'
 import Panel from '@/components/ui/panel/Panel.vue'
 import { Card } from '@/components/ui/card'
+import { InfiniteScroll } from '@/components/ui/infinite-scroll'
 
 const dialogPreview = ref(false)
 const activeTab = ref('tab1')
@@ -220,6 +221,34 @@ useHead({
                   </div>
                 </div>
               </Card>
+            </div>
+          </div>
+
+          <!-- Infinite Scroll 组件预览 -->
+          <div>
+            <h3 class="text-lg font-medium text-foreground mb-3">
+              Infinite Scroll 无限滚动
+            </h3>
+            <div class="max-w-sm">
+              <InfiniteScroll
+                :load-function="async (page, pageSize) => {
+                  await new Promise(resolve => setTimeout(resolve, 500))
+                  const start = (page - 1) * pageSize + 1
+                  return Array.from({ length: Math.min(pageSize, 3) }, (_, i) => ({
+                    id: start + i,
+                    title: `项目 ${start + i}`
+                  }))
+                }"
+                :page-size="3"
+                height="200px"
+                :immediate="false"
+              >
+                <template #item="{ item }">
+                  <div class="p-2 text-sm border-b border-border last:border-b-0">
+                    {{ item.title }}
+                  </div>
+                </template>
+              </InfiniteScroll>
             </div>
           </div>
 
