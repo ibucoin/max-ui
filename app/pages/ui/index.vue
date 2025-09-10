@@ -8,6 +8,7 @@ import Tabs from '@/components/ui/tabs/Tabs.vue'
 import Panel from '@/components/ui/panel/Panel.vue'
 import { Card } from '@/components/ui/card'
 import { InfiniteScroll } from '@/components/ui/infinite-scroll'
+import Loading from '@/components/ui/loading/Loading.vue'
 
 const dialogPreview = ref(false)
 const activeTab = ref('tab1')
@@ -224,6 +225,31 @@ useHead({
             </div>
           </div>
 
+          <!-- Loading 组件预览 -->
+          <div>
+            <h3 class="text-lg font-medium text-foreground mb-3">
+              Loading 加载
+            </h3>
+            <div class="flex items-center space-x-6">
+              <div class="text-center">
+                <Loading type="spinner" size="sm" />
+                <p class="text-xs text-muted-foreground mt-1">Spinner</p>
+              </div>
+              <div class="text-center">
+                <Loading type="dots" size="sm" />
+                <p class="text-xs text-muted-foreground mt-1">Dots</p>
+              </div>
+              <div class="text-center">
+                <Loading type="pulse" size="sm" />
+                <p class="text-xs text-muted-foreground mt-1">Pulse</p>
+              </div>
+              <div class="text-center">
+                <Loading type="bars" size="sm" />
+                <p class="text-xs text-muted-foreground mt-1">Bars</p>
+              </div>
+            </div>
+          </div>
+
           <!-- Infinite Scroll 组件预览 -->
           <div>
             <h3 class="text-lg font-medium text-foreground mb-3">
@@ -286,6 +312,18 @@ useHead({
 
               <Button as="a" href="/ui/dialog" variant="ghost" size="sm">
                 查看更多示例 →
+              </Button>
+            </div>
+          </div>
+
+          <!-- Loading 组件详细链接 -->
+          <div>
+            <h3 class="text-lg font-medium text-foreground mb-3">
+              Loading 加载组件
+            </h3>
+            <div class="flex flex-wrap gap-3">
+              <Button as="a" href="/ui/loading" variant="outline">
+                查看 Loading 组件详情
               </Button>
             </div>
           </div>

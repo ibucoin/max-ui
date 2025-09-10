@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useInfiniteScroll } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
+import Loading from '@/components/ui/loading/Loading.vue'
 import { cn } from '@/lib/utils'
 
 export interface InfiniteScrollItem {
@@ -76,7 +77,6 @@ const container = ref<HTMLElement>()
 // 计算属性
 const isEmpty = computed(() => items.value.length === 0 && !loading.value)
 const showNoMore = computed(() => !hasMore.value && items.value.length > 0 && !loading.value)
-const showError = computed(() => error.value !== null && !loading.value)
 
 // 加载函数
 async function loadMore() {
@@ -285,69 +285,72 @@ const containerClasses = computed(() => {
 
     <!-- 加载状态 -->
     <div v-if="loading" class="flex items-center justify-center p-6 bg-muted/30 border-t border-border">
-      <div class="flex flex-col items-center space-y-3">
-        <div class="flex items-center space-x-3">
-          <div class="w-6 h-6 border-3 border-primary border-t-transparent rounded-full animate-spin" />
-          <span class="text-sm font-medium text-foreground">{{ loadingText }}</span>
-        </div>
-        <div class="text-xs text-muted-foreground">
-          正在加载数据...
-        </div>
-      </div>
+      <Loading
+        state="loading"
+        type="spinner"
+        size="md"
+        color="primary"
+        :text="loadingText"
+        :show-text="true"
+        :show-custom-content="true"
+      >
+        <template #extra>
+          <div class="text-xs text-muted-foreground">
+            正在加载数据...
+          </div>
+        </template>
+      </Loading>
     </div>
 
     <!-- 错误状态 -->
-    <div v-if="showError" class="flex flex-col items-center justify-center p-6 bg-destructive/10 border-t border-destructive/20">
-      <div class="flex flex-col items-center space-y-3">
-        <div class="flex items-center space-x-2">
-          <div class="w-5 h-5 text-destructive">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+    <div v-if="error && !loading" class="flex flex-col items-center justify-center p-6 bg-destructive/10 border-t border-destructive/20">
+      <Loading
+        state="error"
+        size="md"
+        :text="errorText"
+        :show-text="true"
+        :show-custom-content="true"
+      >
+        <template #extra>
+          <div class="text-xs text-muted-foreground">
+            数据加载失败
           </div>
-          <span class="text-sm font-medium text-destructive">{{ errorText }}</span>
-        </div>
-        <div class="text-xs text-muted-foreground">
-          数据加载失败
-        </div>
-        <button
-          class="px-4 py-2 text-sm bg-destructive text-destructive-foreground rounded-md hover:bg-destructive/90 transition-colors"
-          @click="retry"
-        >
-          {{ retryText }}
-        </button>
-      </div>
+          <button
+            class="px-4 py-2 text-sm bg-destructive text-destructive-foreground rounded-md hover:bg-destructive/90 transition-colors"
+            @click="retry"
+          >
+            {{ retryText }}
+          </button>
+        </template>
+      </Loading>
     </div>
 
     <!-- 无更多数据 -->
     <div v-if="showNoMore" class="flex items-center justify-center p-6 bg-green-50 border-t border-green-200">
-      <div class="flex flex-col items-center space-y-2">
-        <div class="flex items-center space-x-2">
-          <div class="w-5 h-5 text-green-600">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-            </svg>
+      <Loading
+        state="success"
+        size="md"
+        :text="noMoreText"
+        :show-text="true"
+        :show-custom-content="true"
+      >
+        <template #extra>
+          <div class="text-xs text-green-600">
+            共加载了 {{ items.length }} 条数据
           </div>
-          <span class="text-sm font-medium text-green-800">{{ noMoreText }}</span>
-        </div>
-        <div class="text-xs text-green-600">
-          共加载了 {{ items.length }} 条数据
-        </div>
-      </div>
+        </template>
+      </Loading>
     </div>
 
     <!-- 空状态 -->
     <div v-if="isEmpty" class="flex items-center justify-center p-8">
-      <div class="flex flex-col items-center space-y-3">
-        <div class="w-12 h-12 text-muted-foreground/50">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-        </div>
-        <div class="text-sm text-muted-foreground">
-          暂无数据
-        </div>
-      </div>
+      <Loading
+        state="empty"
+        size="lg"
+        text="暂无数据"
+        :show-text="true"
+        :show-custom-content="true"
+      />
     </div>
   </div>
 </template>
