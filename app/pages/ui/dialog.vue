@@ -9,6 +9,10 @@ import { useAutoChain } from '@/components/ui/dialog/useAutoChain'
 import Input from '@/components/ui/input/Input.vue'
 import Label from '@/components/ui/label/Label.vue'
 
+definePageMeta({
+  layout: 'demo'
+})
+
 useHead({
   title: 'Dialog - Max UI',
 })

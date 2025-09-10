@@ -10,6 +10,7 @@ import FormItem from '@/components/ui/form/FormItem.vue'
 import Input from '@/components/ui/input/Input.vue'
 
 
+
 useHead({
   title: 'Form - Max UI',
 })
@@ -113,85 +114,129 @@ function handleSubmit(values) {
   </Form>
   <` + `/template>`
 
-const tanstackFormCode = `<script setup>
-import { ref } from 'vue'
-import { z } from 'zod'
+const tanstackFormCode = `<script setup lang="ts">
 import { useForm } from '@tanstack/vue-form'
-import Input from '@/components/ui/input/Input.vue'
+import { z } from 'zod'
 import Checkbox from '@/components/ui/checkbox/Checkbox.vue'
+import FieldError from '@/components/ui/form/FieldError.vue'
+import Input from '@/components/ui/input/Input.vue'
+import Label from '@/components/ui/label/Label.vue'
+import VerificationCode from '@/components/ui/verification-code/VerificationCode.vue'
 import Button from '@/components/ui/button/Button.vue'
 
-// Zod 验证 schema
+// 字段验证 schema
 const usernameSchema = z.string()
   .min(3, '用户名至少需要3个字符')
   .max(20, '用户名最多20个字符')
   .regex(/^\\w+$/, '用户名只能包含字母、数字和下划线')
 
 const emailSchema = z.string().email('请输入有效的邮箱地址')
+const phoneSchema = z.string().regex(/^1[3-9]\\d{9}$/, '请输入有效的手机号')
+const passwordSchema = z.string().min(8, '密码至少需要8位')
+const verificationCodeSchema = z.string()
+  .length(6, '验证码必须是6位数字')
+  .regex(/^\\d+$/, '验证码只能包含数字')
 
 const form = useForm({
   defaultValues: {
     username: '',
     email: '',
+    phone: '',
+    password: '',
+    verificationCode: '',
+    agreeTerms: false,
   },
   onSubmit: async ({ value }) => {
     console.log('表单提交:', value)
   },
 })
-  <` + `/script>
+
+// 发送验证码处理函数
+async function handleSendVerificationCode(target: string, type: string) {
+  console.log(\`发送\${type}验证码到: \${target}\`)
+  // 模拟API调用
+  await new Promise(resolve => setTimeout(resolve, 1000))
+  return true
+}
+<` + `/script>
 
 <template>
   <form @submit.prevent.stop="form.handleSubmit" class="space-y-4">
-    <form.Field
-      name="username"
-      :validators="{ onChange: usernameSchema }"
-    >
+    <!-- 用户名字段 -->
+    <form.Field name="username" :validators="{ onChange: usernameSchema }">
       <template #default="{ field }">
         <div class="space-y-2">
-          <label class="block text-sm font-medium text-foreground">
-            用户名 <span class="text-destructive ml-1">*</span>
-          </label>
+          <Label for="username" required>用户名</Label>
           <Input
+            id="username"
             :model-value="field.state.value"
             placeholder="请输入用户名"
             @update:model-value="field.handleChange"
             @blur="field.handleBlur"
           />
-          <p v-if="field.state.meta.errors.length > 0" class="text-sm text-destructive">
-            {{ field.state.meta.errors[0] }}
-          </p>
+          <FieldError :error="field.state.meta.errors[0]" />
         </div>
       </template>
     </form.Field>
 
-    <form.Field
-      name="email"
-      :validators="{ onChange: emailSchema }"
-    >
+    <!-- 邮箱字段 -->
+    <form.Field name="email" :validators="{ onChange: emailSchema }">
       <template #default="{ field }">
         <div class="space-y-2">
-          <label class="block text-sm font-medium text-foreground">
-            邮箱 <span class="text-destructive ml-1">*</span>
-          </label>
+          <Label for="email" required>邮箱</Label>
           <Input
-            :model-value="field.state.value"
+            id="email"
             type="email"
+            :model-value="field.state.value"
             placeholder="请输入邮箱"
             @update:model-value="field.handleChange"
             @blur="field.handleBlur"
           />
-          <p v-if="field.state.meta.errors.length > 0" class="text-sm text-destructive">
-            {{ field.state.meta.errors[0] }}
-          </p>
+          <FieldError :error="field.state.meta.errors[0]" />
         </div>
       </template>
     </form.Field>
 
-    <Button type="submit" class="w-full">
-      提交
-    </Button>
+    <!-- 邮箱验证码字段 -->
+    <form.Field name="verificationCode" :validators="{ onChange: verificationCodeSchema }">
+      <template #default="{ field }">
+        <div class="space-y-2">
+          <Label for="verificationCode" required>邮箱验证码</Label>
+          <form.Subscribe>
+            <template #default="{ values, fieldMeta }">
+              <VerificationCode
+                id="verificationCode"
+                :model-value="field.state.value"
+                type="email"
+                :target="values.email"
+                :target-errors="fieldMeta.email?.errors"
+                placeholder="请输入6位验证码"
+                @update:model-value="field.handleChange"
+                @send="handleSendVerificationCode"
+              />
+            </template>
+          </form.Subscribe>
+          <FieldError :error="field.state.meta.errors[0]" />
+        </div>
+      </template>
+    </form.Field>
+
+    <!-- 同意协议 -->
+    <form.Field name="agreeTerms">
+      <template #default="{ field }">
+        <div class="flex items-center space-x-2">
+          <Checkbox
+            :model-value="field.state.value"
+            @update:model-value="field.handleChange"
+          />
+          <Label>我同意用户协议和隐私政策</Label>
+        </div>
+      </template>
+    </form.Field>
+
+    <Button type="submit" class="w-full">注册</Button>
   </form>
-  <` + `/template>`
+<` + `/template>`
 </script>
 
 <template>

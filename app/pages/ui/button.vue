@@ -2,6 +2,8 @@
 import Button from '@/components/ui/button/Button.vue'
 import CodePreview from '@/components/CodePreview.vue'
 
+
+
 useHead({
   title: 'Button - Max UI',
 })
