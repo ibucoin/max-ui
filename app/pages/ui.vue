@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref } from 'vue'
+import Navbar from '@/components/blocks/navbar/Navbar.vue'
 
 // 当前选中的组件
 const activeComponent = ref('button')
@@ -33,44 +34,41 @@ useHead({
 
 <template>
   <div class="min-h-screen bg-background">
-    <!-- 顶部导航栏 -->
-    <header class="border-b border-border bg-background/95 backdrop-blur sticky top-0 z-50">
-      <div class="container mx-auto px-6">
-        <div class="flex items-center h-16">
-          <!-- 品牌Logo -->
-          <h1 class="text-xl font-semibold text-foreground">
-            Max UI
-          </h1>
+    <!-- 使用我们的 Navbar 组件 -->
+    <Navbar :fixed="true">
+      <template #logo>
+        <h1 class="text-xl font-semibold text-foreground">
+          Max UI
+        </h1>
+      </template>
 
-          <!-- 主导航 -->
-          <nav class="ml-8 flex space-x-8">
-            <NuxtLink
-              to="/ui"
-              class="px-3 py-2 text-sm font-medium rounded-md transition-colors bg-primary text-primary-foreground"
-            >
-              UI Components
-            </NuxtLink>
-            <NuxtLink
-              to="/blocks"
-              class="px-3 py-2 text-sm font-medium rounded-md transition-colors text-muted-foreground hover:text-foreground hover:bg-secondary"
-            >
-              Blocks
-            </NuxtLink>
-            <NuxtLink
-              to="/templates"
-              class="px-3 py-2 text-sm font-medium rounded-md transition-colors text-muted-foreground hover:text-foreground hover:bg-secondary"
-            >
-              Templates
-            </NuxtLink>
-          </nav>
-
-          <!-- 右侧信息 -->
-          <div class="ml-auto">
-            <span class="text-sm text-muted-foreground">基础UI组件，构建界面的原子元素</span>
-          </div>
+      <template #navigation>
+        <div class="flex space-x-8">
+          <NuxtLink
+            to="/ui"
+            class="px-3 py-2 text-sm font-medium rounded-md transition-colors bg-primary text-primary-foreground"
+          >
+            UI Components
+          </NuxtLink>
+          <NuxtLink
+            to="/blocks"
+            class="px-3 py-2 text-sm font-medium rounded-md transition-colors text-muted-foreground hover:text-foreground hover:bg-secondary"
+          >
+            Blocks
+          </NuxtLink>
+          <NuxtLink
+            to="/templates"
+            class="px-3 py-2 text-sm font-medium rounded-md transition-colors text-muted-foreground hover:text-foreground hover:bg-secondary"
+          >
+            Templates
+          </NuxtLink>
         </div>
-      </div>
-    </header>
+      </template>
+
+      <template #actions>
+        <span class="text-sm text-muted-foreground">基础UI组件，构建界面的原子元素</span>
+      </template>
+    </Navbar>
 
     <!-- 主要内容区域 -->
     <div class="container mx-auto px-6 py-6">
@@ -100,9 +98,9 @@ useHead({
         <!-- 右侧内容区域 -->
         <main class="col-span-9">
           <div class="bg-background rounded-lg border border-border p-6">
-            <component 
-              v-if="currentComponent" 
-              :is="currentComponent.component" 
+            <component
+              :is="currentComponent.component"
+              v-if="currentComponent"
             />
             <div v-else class="flex items-center justify-center h-64">
               <div class="text-muted-foreground">
