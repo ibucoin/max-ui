@@ -38,5 +38,16 @@
     "max-ui"
   ],
   "author": "Your Name",
+  "homepage": "https://github.com/your-username/max-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-username/max-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/max-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "license": "MIT"
 }

@@ -1,0 +1,22 @@
+{
+  "name": "button",
+  "description": "A customizable button component with multiple variants",
+  "version": "0.1.0",
+  "files": [
+    {
+      "name": "Button.vue",
+      "type": "component"
+    },
+    {
+      "name": "index.ts",
+      "type": "type"
+    }
+  ],
+  "dependencies": [],
+  "peerDependencies": [
+    "vue@^3.5.0",
+    "class-variance-authority@^0.7.0",
+    "clsx@^2.1.0"
+  ],
+  "registryDependencies": []
+}

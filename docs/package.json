@@ -10,7 +10,6 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@max-ui/ui": "workspace:*",
     "@pinia/nuxt": "^0.11.2",
     "@tanstack/vue-form": "^1.19.5",
     "@tanstack/zod-form-adapter": "^0.42.1",

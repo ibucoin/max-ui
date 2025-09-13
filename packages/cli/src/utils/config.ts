@@ -1,6 +1,6 @@
+import type { Config } from '../types/index.js'
+import path from 'node:path'
 import fs from 'fs-extra'
-import path from 'path'
-import { Config } from '../types/index.js'
 
 const CONFIG_FILE = 'max-ui.json'
 
@@ -10,17 +10,18 @@ export async function getConfig(): Promise<Config> {
     if (await fs.pathExists(configPath)) {
       return await fs.readJson(configPath)
     }
-  } catch (error) {
+  }
+  catch (error) {
     // Config file doesn't exist or is invalid
   }
-  
+
   // Return default config
   return {
     componentsPath: './components/ui',
     utilsPath: './lib/utils',
     typescript: true,
     framework: 'Vue 3',
-    registry: 'https://your-domain.com/registry'
+    registry: 'http://localhost:3000/registry',
   }
 }
 
@@ -31,8 +32,8 @@ export async function createConfig(config: Partial<Config>): Promise<void> {
     utilsPath: config.utilsPath || './lib/utils',
     typescript: config.typescript ?? true,
     framework: config.framework || 'Vue 3',
-    registry: config.registry || 'https://your-domain.com/registry'
+    registry: config.registry || 'http://localhost:3000/registry',
   }
-  
+
   await fs.writeJson(configPath, fullConfig, { spaces: 2 })
 }

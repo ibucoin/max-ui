@@ -1,0 +1,70 @@
+{
+  "name": "Max UI Registry",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "button",
+      "description": "A customizable button component with multiple variants"
+    },
+    {
+      "name": "dialog",
+      "description": "Modal dialog component with overlay and animations"
+    },
+    {
+      "name": "input",
+      "description": "Form input component with validation support"
+    },
+    {
+      "name": "select",
+      "description": "Dropdown select component with search functionality"
+    },
+    {
+      "name": "tabs",
+      "description": "Tab navigation component with multiple styles"
+    },
+    {
+      "name": "panel",
+      "description": "Collapsible panel component for organizing content"
+    },
+    {
+      "name": "loading",
+      "description": "Loading spinner and skeleton components"
+    },
+    {
+      "name": "form",
+      "description": "Form wrapper with validation and error handling"
+    },
+    {
+      "name": "badge",
+      "description": "Small status indicator component"
+    },
+    {
+      "name": "checkbox",
+      "description": "Checkbox input with custom styling"
+    },
+    {
+      "name": "label",
+      "description": "Form label component"
+    },
+    {
+      "name": "alert-dialog",
+      "description": "Alert and confirmation dialog component"
+    },
+    {
+      "name": "code-panel",
+      "description": "Code display component with syntax highlighting"
+    },
+    {
+      "name": "verification-code",
+      "description": "Verification code input component"
+    },
+    {
+      "name": "card",
+      "description": "Card container component"
+    },
+    {
+      "name": "infinite-scroll",
+      "description": "Infinite scroll component for large lists"
+    }
+  ]
+}
