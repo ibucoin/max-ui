@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref } from 'vue'
-import Navbar from '@/components/blocks/navbar/Navbar.vue'
+import Navbar from '~/components/blocks/navbar/Navbar.vue'
 
 // 当前选中的组件
 const activeComponent = ref('navbar')
 
 // Blocks组件列表
 const components = [
-  { id: 'navbar', name: 'Navbar', component: defineAsyncComponent(() => import('@/pages/blocks/navbar.vue')) },
-  { id: 'hero-section', name: 'Hero Section', component: defineAsyncComponent(() => import('@/pages/blocks/hero-section.vue')) },
-  { id: 'feature-grid', name: 'Feature Grid', component: defineAsyncComponent(() => import('@/pages/blocks/feature-grid.vue')) },
-  { id: 'footer', name: 'Footer', component: defineAsyncComponent(() => import('@/pages/blocks/footer.vue')) },
+  { id: 'navbar', name: 'Navbar', component: defineAsyncComponent(() => import('~/pages/blocks/navbar.vue')) },
+  { id: 'hero-section', name: 'Hero Section', component: defineAsyncComponent(() => import('~/pages/blocks/hero-section.vue')) },
+  { id: 'feature-grid', name: 'Feature Grid', component: defineAsyncComponent(() => import('~/pages/blocks/feature-grid.vue')) },
+  { id: 'footer', name: 'Footer', component: defineAsyncComponent(() => import('~/pages/blocks/footer.vue')) },
 ]
 
 // 当前组件

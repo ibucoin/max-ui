@@ -1,6 +1,6 @@
 <script setup>
-import Button from '@/components/ui/button/Button.vue'
-import CodePreview from '@/components/CodePreview.vue'
+import Button from '~/components/ui/button/Button.vue'
+import CodePreview from '~/components/CodePreview.vue'
 
 
 
@@ -9,7 +9,7 @@ useHead({
 })
 
 const codeExample = `<script setup>
-import Button from '@/components/ui/button/Button.vue'
+import Button from '~/components/ui/button/Button.vue'
   <` + `/script>
 
 <template>

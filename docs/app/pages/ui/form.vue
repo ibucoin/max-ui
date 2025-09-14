@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { z } from 'zod'
-import CodePreview from '@/components/CodePreview.vue'
-import TanStackFormDemo from '@/components/TanStackFormDemo.vue'
-import Button from '@/components/ui/button/Button.vue'
-import Checkbox from '@/components/ui/checkbox/Checkbox.vue'
-import Form from '@/components/ui/form/Form.vue'
-import FormItem from '@/components/ui/form/FormItem.vue'
-import Input from '@/components/ui/input/Input.vue'
+import CodePreview from '~/components/CodePreview.vue'
+import TanStackFormDemo from '~/components/TanStackFormDemo.vue'
+import Button from '~/components/ui/button/Button.vue'
+import Checkbox from '~/components/ui/checkbox/Checkbox.vue'
+import Form from '~/components/ui/form/Form.vue'
+import FormItem from '~/components/ui/form/FormItem.vue'
+import Input from '~/components/ui/input/Input.vue'
 
 
 
@@ -43,11 +43,11 @@ function handleLoginSubmit(values: any) {
 const formWithZodCode = `<script setup>
 import { ref } from 'vue'
 import { z } from 'zod'
-import Form from '@/components/ui/form/Form.vue'
-import FormItem from '@/components/ui/form/FormItem.vue'
-import Input from '@/components/ui/input/Input.vue'
-import Checkbox from '@/components/ui/checkbox/Checkbox.vue'
-import Button from '@/components/ui/button/Button.vue'
+import Form from '~/components/ui/form/Form.vue'
+import FormItem from '~/components/ui/form/FormItem.vue'
+import Input from '~/components/ui/input/Input.vue'
+import Checkbox from '~/components/ui/checkbox/Checkbox.vue'
+import Button from '~/components/ui/button/Button.vue'
 
 const formData = ref({
   email: '',
@@ -117,12 +117,12 @@ function handleSubmit(values) {
 const tanstackFormCode = `<script setup lang="ts">
 import { useForm } from '@tanstack/vue-form'
 import { z } from 'zod'
-import Checkbox from '@/components/ui/checkbox/Checkbox.vue'
-import FieldError from '@/components/ui/form/FieldError.vue'
-import Input from '@/components/ui/input/Input.vue'
-import Label from '@/components/ui/label/Label.vue'
-import VerificationCode from '@/components/ui/verification-code/VerificationCode.vue'
-import Button from '@/components/ui/button/Button.vue'
+import Checkbox from '~/components/ui/checkbox/Checkbox.vue'
+import FieldError from '~/components/ui/form/FieldError.vue'
+import Input from '~/components/ui/input/Input.vue'
+import Label from '~/components/ui/label/Label.vue'
+import VerificationCode from '~/components/ui/verification-code/VerificationCode.vue'
+import Button from '~/components/ui/button/Button.vue'
 
 // 字段验证 schema
 const usernameSchema = z.string()

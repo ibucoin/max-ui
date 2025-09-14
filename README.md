@@ -80,7 +80,7 @@ max-ui list
 
 ```vue
 <script setup>
-import Button from '@/components/ui/button/Button.vue'
+import Button from '~/components/ui/button/Button.vue'
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import CodePreview from '@/components/CodePreview.vue'
-import HeroSection from '@/components/blocks/hero-section/HeroSection.vue'
+import CodePreview from '~/components/CodePreview.vue'
+import HeroSection from '~/components/blocks/hero-section/HeroSection.vue'
 
 definePageMeta({
   layout: 'demo'
@@ -12,7 +12,7 @@ useHead({
 
 // 代码示例
 const basicHeroCode = `<script setup>
-import HeroSection from '@/components/blocks/hero-section/HeroSection.vue'
+import HeroSection from '~/components/blocks/hero-section/HeroSection.vue'
 
 const handlePrimaryClick = () => {
   console.log('Primary button clicked')
@@ -31,7 +31,7 @@ const handleSecondaryClick = () => {
 </template>`
 
 const customHeroCode = `<script setup>
-import HeroSection from '@/components/blocks/hero-section/HeroSection.vue'
+import HeroSection from '~/components/blocks/hero-section/HeroSection.vue'
 <` + `/script>
 
 <template>
@@ -47,7 +47,7 @@ import HeroSection from '@/components/blocks/hero-section/HeroSection.vue'
 </template>`
 
 const rightAlignHeroCode = `<script setup>
-import HeroSection from '@/components/blocks/hero-section/HeroSection.vue'
+import HeroSection from '~/components/blocks/hero-section/HeroSection.vue'
 <` + `/script>
 
 <template>

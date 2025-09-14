@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Navbar from '@/components/blocks/navbar/Navbar.vue'
-import HeroSection from '@/components/blocks/hero-section/HeroSection.vue'
-import Button from '@/components/ui/button/Button.vue'
+import Navbar from '~/components/blocks/navbar/Navbar.vue'
+import HeroSection from '~/components/blocks/hero-section/HeroSection.vue'
+import Button from '~/components/ui/button/Button.vue'
 
 export interface LandingPageProps {
   // 品牌名称

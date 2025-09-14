@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import CodePreview from '@/components/CodePreview.vue'
-import Button from '@/components/ui/button/Button.vue'
-import Dialog from '@/components/ui/dialog/Dialog.vue'
-import DialogFooter from '@/components/ui/dialog/DialogFooter.vue'
-import DialogHeader from '@/components/ui/dialog/DialogHeader.vue'
-import { useAutoChain } from '@/components/ui/dialog/useAutoChain'
-import Input from '@/components/ui/input/Input.vue'
-import Label from '@/components/ui/label/Label.vue'
+import CodePreview from '~/components/CodePreview.vue'
+import Button from '~/components/ui/button/Button.vue'
+import Dialog from '~/components/ui/dialog/Dialog.vue'
+import DialogFooter from '~/components/ui/dialog/DialogFooter.vue'
+import DialogHeader from '~/components/ui/dialog/DialogHeader.vue'
+import { useAutoChain } from '~/components/ui/dialog/useAutoChain'
+import Input from '~/components/ui/input/Input.vue'
+import Label from '~/components/ui/label/Label.vue'
 
 definePageMeta({
   layout: 'demo'
@@ -90,8 +90,8 @@ const startAutoChain = useAutoChain(
 // 代码示例
 const basicDialogCode = `<script setup>
 import { ref } from 'vue'
-import Dialog from '@/components/ui/dialog/Dialog.vue'
-import Button from '@/components/ui/button/Button.vue'
+import Dialog from '~/components/ui/dialog/Dialog.vue'
+import Button from '~/components/ui/button/Button.vue'
 
 const open = ref(false)
 <\/script>
@@ -293,8 +293,8 @@ const fullscreenCode = `<Dialog v-model="sizeFullscreenDialog" size="fullscreen"
 
 const autoChainCode = `<script setup>
 import { ref } from 'vue'
-import Dialog from '@/components/ui/dialog/Dialog.vue'
-import { useAutoChain } from '@/components/ui/dialog/useAutoChain'
+import Dialog from '~/components/ui/dialog/Dialog.vue'
+import { useAutoChain } from '~/components/ui/dialog/useAutoChain'
 
 // 对话框状态
 const loginDialog = ref(false)

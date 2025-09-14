@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import CodePreview from '@/components/CodePreview.vue'
-import Loading from '@/components/ui/loading/Loading.vue'
+import CodePreview from '~/components/CodePreview.vue'
+import Loading from '~/components/ui/loading/Loading.vue'
 import { ref } from 'vue'
 
 useHead({
@@ -9,7 +9,7 @@ useHead({
 
 // 基础用法
 const basicCode = `<script setup>
-import Loading from '@/components/ui/loading/Loading.vue'
+import Loading from '~/components/ui/loading/Loading.vue'
 <` + `/script>
 
 <template>
@@ -18,7 +18,7 @@ import Loading from '@/components/ui/loading/Loading.vue'
 
 // 不同类型
 const typesCode = `<script setup>
-import Loading from '@/components/ui/loading/Loading.vue'
+import Loading from '~/components/ui/loading/Loading.vue'
 <` + `/script>
 
 <template>
@@ -39,7 +39,7 @@ import Loading from '@/components/ui/loading/Loading.vue'
 
 // 不同尺寸
 const sizesCode = `<script setup>
-import Loading from '@/components/ui/loading/Loading.vue'
+import Loading from '~/components/ui/loading/Loading.vue'
 <` + `/script>
 
 <template>
@@ -52,7 +52,7 @@ import Loading from '@/components/ui/loading/Loading.vue'
 
 // 不同颜色
 const colorsCode = `<script setup>
-import Loading from '@/components/ui/loading/Loading.vue'
+import Loading from '~/components/ui/loading/Loading.vue'
 <` + `/script>
 
 <template>
@@ -66,7 +66,7 @@ import Loading from '@/components/ui/loading/Loading.vue'
 
 // 带文本
 const withTextCode = `<script setup>
-import Loading from '@/components/ui/loading/Loading.vue'
+import Loading from '~/components/ui/loading/Loading.vue'
 <` + `/script>
 
 <template>
@@ -79,7 +79,7 @@ import Loading from '@/components/ui/loading/Loading.vue'
 
 // 不同状态
 const statesCode = `<script setup>
-import Loading from '@/components/ui/loading/Loading.vue'
+import Loading from '~/components/ui/loading/Loading.vue'
 <` + `/script>
 
 <template>
@@ -108,7 +108,7 @@ import Loading from '@/components/ui/loading/Loading.vue'
 
 // 自定义内容
 const customContentCode = `<script setup>
-import Loading from '@/components/ui/loading/Loading.vue'
+import Loading from '~/components/ui/loading/Loading.vue'
 <` + `/script>
 
 <template>
@@ -149,7 +149,7 @@ import Loading from '@/components/ui/loading/Loading.vue'
 // 实际使用场景
 const realWorldCode = `<script setup>
 import { ref } from 'vue'
-import Loading from '@/components/ui/loading/Loading.vue'
+import Loading from '~/components/ui/loading/Loading.vue'
 
 const loading = ref(false)
 const data = ref([])

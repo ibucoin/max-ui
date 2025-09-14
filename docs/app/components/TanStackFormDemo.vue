@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { useForm } from '@tanstack/vue-form'
 import { z } from 'zod'
-import Checkbox from '@/components/ui/checkbox/Checkbox.vue'
-import FieldError from '@/components/ui/form/FieldError.vue'
-import Input from '@/components/ui/input/Input.vue'
-import Label from '@/components/ui/label/Label.vue'
-import VerificationCode from '@/components/ui/verification-code/VerificationCode.vue'
+import Checkbox from '~/components/ui/checkbox/Checkbox.vue'
+import FieldError from '~/components/ui/form/FieldError.vue'
+import Input from '~/components/ui/input/Input.vue'
+import Label from '~/components/ui/label/Label.vue'
+import VerificationCode from '~/components/ui/verification-code/VerificationCode.vue'
 import Button from './ui/button/Button.vue'
 
 // 单独的字段schema，用于字段级验证

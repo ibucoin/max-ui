@@ -1,12 +1,29 @@
 {
   "name": "@max-ui/cli",
+  "type": "module",
   "version": "0.1.0",
   "description": "CLI tool for Max UI component library",
-  "type": "module",
+  "author": "ibucoin",
+  "license": "MIT",
+  "homepage": "https://github.com/your-username/max-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-username/max-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/max-ui/issues"
+  },
+  "keywords": [
+    "cli",
+    "ui",
+    "components",
+    "vue",
+    "max-ui"
+  ],
+  "main": "./dist/index.js",
   "bin": {
     "max-ui": "./dist/index.js"
   },
-  "main": "./dist/index.js",
   "files": [
     "dist"
   ],
@@ -16,11 +33,11 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "commander": "^12.0.0",
-    "inquirer": "^10.0.0",
-    "fs-extra": "^11.2.0",
-    "node-fetch": "^3.3.2",
     "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "fs-extra": "^11.2.0",
+    "inquirer": "^10.0.0",
+    "node-fetch": "^3.3.2",
     "ora": "^8.0.1"
   },
   "devDependencies": {
@@ -30,24 +47,7 @@
     "tsup": "^8.0.0",
     "typescript": "^5.3.0"
   },
-  "keywords": [
-    "cli",
-    "ui",
-    "components",
-    "vue",
-    "max-ui"
-  ],
-  "author": "Your Name",
-  "homepage": "https://github.com/your-username/max-ui#readme",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/your-username/max-ui.git"
-  },
-  "bugs": {
-    "url": "https://github.com/your-username/max-ui/issues"
-  },
   "publishConfig": {
     "access": "public"
-  },
-  "license": "MIT"
+  }
 }

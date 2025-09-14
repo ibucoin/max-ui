@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { toast } from 'vue-sonner'
-import CodePreview from '@/components/CodePreview.vue'
-import Button from '@/components/ui/button/Button.vue'
-import AlertDialog from '@/components/ui/alert-dialog/AlertDialog.vue'
-import alertDialog from '@/components/ui/alert-dialog'
+import CodePreview from '~/components/CodePreview.vue'
+import Button from '~/components/ui/button/Button.vue'
+import AlertDialog from '~/components/ui/alert-dialog/AlertDialog.vue'
+import alertDialog from '~/components/ui/alert-dialog'
 
 useHead({
   title: 'Alert Dialog - Max UI',
@@ -86,7 +86,7 @@ function handleCustomCancel() {
 }
 
 // 代码示例
-const programmaticCode = `import alertDialog from '@/components/ui/alert-dialog'
+const programmaticCode = `import alertDialog from '~/components/ui/alert-dialog'
 
 // 基础提醒对话框
 const result = await alertDialog.alert('保存成功', '您的更改已保存到服务器')
@@ -103,7 +103,7 @@ if (confirmed) {
   // 用户取消操作
 }`
 
-const destructiveCode = `import alertDialog from '@/components/ui/alert-dialog'
+const destructiveCode = `import alertDialog from '~/components/ui/alert-dialog'
 
 // 危险操作确认对话框
 const confirmed = await alertDialog.confirmDestructive(
@@ -120,7 +120,7 @@ if (confirmed) {
 
 const componentCode = `<script setup>
 import { ref } from 'vue'
-import AlertDialog from '@/components/ui/alert-dialog/AlertDialog.vue'
+import AlertDialog from '~/components/ui/alert-dialog/AlertDialog.vue'
 
 const dialogOpen = ref(false)
 

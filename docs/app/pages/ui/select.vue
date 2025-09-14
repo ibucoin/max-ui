@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
-import Select from '@/components/ui/select/Select.vue'
-import CodePreview from '@/components/CodePreview.vue'
+import Select from '~/components/ui/select/Select.vue'
+import CodePreview from '~/components/CodePreview.vue'
 
 useHead({
   title: 'Select - Max UI',
@@ -38,7 +38,7 @@ const statusOptions = [
 
 const basicCode = `<script setup>
 import { ref } from 'vue'
-import Select from '@/components/ui/select/Select.vue'
+import Select from '~/components/ui/select/Select.vue'
 
 const selectedValue = ref('')
 const options = [
@@ -58,7 +58,7 @@ const options = [
 
 const withDefaultCode = `<script setup>
 import { ref } from 'vue'
-import Select from '@/components/ui/select/Select.vue'
+import Select from '~/components/ui/select/Select.vue'
 
 const selectedFruit = ref('apple')
 const fruits = [
@@ -78,7 +78,7 @@ const fruits = [
 
 const disabledCode = `<script setup>
 import { ref } from 'vue'
-import Select from '@/components/ui/select/Select.vue'
+import Select from '~/components/ui/select/Select.vue'
 
 const selectedCountry = ref('')
 const countries = [
@@ -108,7 +108,7 @@ const countries = [
 
 const formCode = `<script setup>
 import { ref } from 'vue'
-import Select from '@/components/ui/select/Select.vue'
+import Select from '~/components/ui/select/Select.vue'
 
 const selectedStatus = ref('pending')
 const statusOptions = [

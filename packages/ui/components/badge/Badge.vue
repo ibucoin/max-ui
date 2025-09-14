@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { cn } from '@/lib/utils'
+import { cn } from '~/lib/utils'
 
 export interface BadgeProps {
   variant?: 'default' | 'secondary' | 'destructive' | 'outline' | 'premium'
@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<BadgeProps>(), {
 
 const badgeClasses = computed(() => {
   const baseClasses = 'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2'
-  
+
   const variantClasses = {
     default: 'border-transparent bg-primary text-primary-foreground hover:bg-primary/80',
     secondary: 'border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80',
@@ -34,7 +34,7 @@ const badgeClasses = computed(() => {
     baseClasses,
     variantClasses[props.variant],
     sizeClasses[props.size],
-    props.class
+    props.class,
   )
 })
 </script>

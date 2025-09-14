@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref } from 'vue'
-import Navbar from '@/components/blocks/navbar/Navbar.vue'
+import Navbar from '~/components/blocks/navbar/Navbar.vue'
 
 // 当前选中的组件
 const activeComponent = ref('dashboard')
 
 // Templates组件列表
 const components = [
-  { id: 'dashboard', name: 'Dashboard', component: defineAsyncComponent(() => import('@/pages/templates/dashboard.vue')) },
+  { id: 'dashboard', name: 'Dashboard', component: defineAsyncComponent(() => import('~/pages/templates/dashboard.vue')) },
 ]
 
 // 当前组件

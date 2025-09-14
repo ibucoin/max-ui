@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import CodePreview from '@/components/CodePreview.vue'
-import Navbar from '@/components/blocks/navbar/Navbar.vue'
+import CodePreview from '~/components/CodePreview.vue'
+import Navbar from '~/components/blocks/navbar/Navbar.vue'
 
 useHead({
   title: 'Navbar - Max UI Blocks',
@@ -8,7 +8,7 @@ useHead({
 
 // 代码示例
 const navbarCode = `<script setup>
-import Navbar from '@/components/blocks/navbar/Navbar.vue'
+import Navbar from '~/components/blocks/navbar/Navbar.vue'
 <` + `/script>
 
 <template>

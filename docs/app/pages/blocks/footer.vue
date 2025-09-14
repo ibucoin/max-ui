@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CodePreview from '@/components/CodePreview.vue'
+import CodePreview from '~/components/CodePreview.vue'
 
 definePageMeta({
   layout: 'demo'

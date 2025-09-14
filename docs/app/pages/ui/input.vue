@@ -1,11 +1,11 @@
 <script setup>
 // 示例数据
 import { ref } from 'vue'
-import CodePreview from '@/components/CodePreview.vue'
-import Button from '@/components/ui/button/Button.vue'
-import Input from '@/components/ui/input/Input.vue'
+import CodePreview from '~/components/CodePreview.vue'
+import Button from '~/components/ui/button/Button.vue'
+import Input from '~/components/ui/input/Input.vue'
 
-import Label from '@/components/ui/label/Label.vue'
+import Label from '~/components/ui/label/Label.vue'
 
 definePageMeta({
   layout: 'demo'
@@ -16,7 +16,7 @@ useHead({
 })
 
 const codeExample = `<script setup>
-import Input from '@/components/ui/input/Input.vue'
+import Input from '~/components/ui/input/Input.vue'
 import { ref } from 'vue'
 
 const value = ref('')

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import CodePreview from '@/components/CodePreview.vue'
-import Badge from '@/components/ui/badge/Badge.vue'
+import CodePreview from '~/components/CodePreview.vue'
+import Badge from '~/components/ui/badge/Badge.vue'
 
 useHead({
   title: 'Badge - Max UI',
@@ -8,7 +8,7 @@ useHead({
 
 // 代码示例
 const basicCode = `<script setup>
-import Badge from '@/components/ui/badge/Badge.vue'
+import Badge from '~/components/ui/badge/Badge.vue'
 <\/script>
 
 <template>
@@ -16,7 +16,7 @@ import Badge from '@/components/ui/badge/Badge.vue'
 </template>`
 
 const variantsCode = `<script setup>
-import Badge from '@/components/ui/badge/Badge.vue'
+import Badge from '~/components/ui/badge/Badge.vue'
 <\/script>
 
 <template>
@@ -30,7 +30,7 @@ import Badge from '@/components/ui/badge/Badge.vue'
 </template>`
 
 const sizesCode = `<script setup>
-import Badge from '@/components/ui/badge/Badge.vue'
+import Badge from '~/components/ui/badge/Badge.vue'
 <\/script>
 
 <template>
@@ -42,7 +42,7 @@ import Badge from '@/components/ui/badge/Badge.vue'
 </template>`
 
 const useCasesCode = `<script setup>
-import Badge from '@/components/ui/badge/Badge.vue'
+import Badge from '~/components/ui/badge/Badge.vue'
 <\/script>
 
 <template>
@@ -71,7 +71,7 @@ import Badge from '@/components/ui/badge/Badge.vue'
 </template>`
 
 const customStyleCode = `<script setup>
-import Badge from '@/components/ui/badge/Badge.vue'
+import Badge from '~/components/ui/badge/Badge.vue'
 <\/script>
 
 <template>

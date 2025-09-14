@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { cn } from '@/lib/utils'
+import { cn } from '~/lib/utils'
 
 export interface FieldErrorProps {
   // 错误信息 - 可以是字符串或任何类型

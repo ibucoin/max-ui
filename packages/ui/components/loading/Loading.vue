@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { cn } from '@/lib/utils'
+import { cn } from '~/lib/utils'
 
 export type LoadingState = 'loading' | 'error' | 'success' | 'empty'
 export type LoadingType = 'spinner' | 'dots' | 'pulse' | 'bars'

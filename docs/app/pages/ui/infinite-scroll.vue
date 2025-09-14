@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import CodePreview from '@/components/CodePreview.vue'
-import { InfiniteScroll } from '@/components/ui/infinite-scroll'
+import CodePreview from '~/components/CodePreview.vue'
+import { InfiniteScroll } from '~/components/ui/infinite-scroll'
 
 useHead({
   title: 'Infinite Scroll - Max UI',
@@ -100,7 +100,7 @@ async function mockApiCallWithError(params: any) {
 // 基础用法 - 标准 API 接口
 const basicCode = `<script setup>
 import { ref } from 'vue'
-import { InfiniteScroll } from '@/components/ui/infinite-scroll'
+import { InfiniteScroll } from '~/components/ui/infinite-scroll'
 
 // 获取组件引用
 const infiniteScrollRef = ref()
@@ -175,7 +175,7 @@ function onFilterChange(filter) {
 
 // 高级用法 - API 返回分页信息
 const advancedCode = `<script setup>
-import { InfiniteScroll } from '@/components/ui/infinite-scroll'
+import { InfiniteScroll } from '~/components/ui/infinite-scroll'
 
 // 当 API 返回分页信息时的用法
 async function loadDataWithPagination(params) {
@@ -221,7 +221,7 @@ async function loadDataWithPagination(params) {
 // 错误处理
 const errorCode = `<script setup>
 import { ref } from 'vue'
-import { InfiniteScroll } from '@/components/ui/infinite-scroll'
+import { InfiniteScroll } from '~/components/ui/infinite-scroll'
 
 const mockApiCallWithError = async (params) => {
   await new Promise(resolve => setTimeout(resolve, 1000))

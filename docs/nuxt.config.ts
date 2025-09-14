@@ -12,5 +12,9 @@ export default defineNuxtConfig({
   css: [
     '~/assets/css/theme.css',
   ],
+  alias: {
+    '~/components': './app/components',
+    '~/assets': './app/assets',
+  },
 
 })

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import CodePreview from '@/components/CodePreview.vue'
-import LandingPage from '@/components/templates/landing-page/LandingPage.vue'
+import CodePreview from '~/components/CodePreview.vue'
+import LandingPage from '~/components/templates/landing-page/LandingPage.vue'
 
 definePageMeta({
   layout: 'demo'
@@ -12,7 +12,7 @@ useHead({
 
 // 代码示例
 const basicLandingPageCode = `<script setup>
-import LandingPage from '@/components/templates/landing-page/LandingPage.vue'
+import LandingPage from '~/components/templates/landing-page/LandingPage.vue'
 
 const handleHeroAction = (action) => {
   console.log(\`Hero \${action} button clicked\`)
@@ -31,7 +31,7 @@ const handleFeatureClick = (feature) => {
 </template>`
 
 const customLandingPageCode = `<script setup>
-import LandingPage from '@/components/templates/landing-page/LandingPage.vue'
+import LandingPage from '~/components/templates/landing-page/LandingPage.vue'
 
 const customHeroConfig = {
   title: 'TechCorp - 技术驱动未来',

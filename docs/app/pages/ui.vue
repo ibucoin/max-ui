@@ -1,25 +1,25 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref } from 'vue'
-import Navbar from '@/components/blocks/navbar/Navbar.vue'
+import Navbar from '~/components/blocks/navbar/Navbar.vue'
 
 // 当前选中的组件
 const activeComponent = ref('button')
 
 // UI组件列表
 const components = [
-  { id: 'button', name: 'Button', component: defineAsyncComponent(() => import('@/pages/ui/button.vue')) },
-  { id: 'input', name: 'Input', component: defineAsyncComponent(() => import('@/pages/ui/input.vue')) },
-  { id: 'dialog', name: 'Dialog', component: defineAsyncComponent(() => import('@/pages/ui/dialog.vue')) },
-  { id: 'alert-dialog', name: 'Alert Dialog', component: defineAsyncComponent(() => import('@/pages/ui/alert-dialog.vue')) },
-  { id: 'badge', name: 'Badge', component: defineAsyncComponent(() => import('@/pages/ui/badge.vue')) },
-  { id: 'checkbox', name: 'Checkbox', component: defineAsyncComponent(() => import('@/pages/ui/checkbox.vue')) },
-  { id: 'select', name: 'Select', component: defineAsyncComponent(() => import('@/pages/ui/select.vue')) },
-  { id: 'tabs', name: 'Tabs', component: defineAsyncComponent(() => import('@/pages/ui/tabs.vue')) },
-  { id: 'panel', name: 'Panel', component: defineAsyncComponent(() => import('@/pages/ui/panel.vue')) },
-  { id: 'card', name: 'Card', component: defineAsyncComponent(() => import('@/pages/ui/card.vue')) },
-  { id: 'infinite-scroll', name: 'Infinite Scroll', component: defineAsyncComponent(() => import('@/pages/ui/infinite-scroll.vue')) },
-  { id: 'loading', name: 'Loading', component: defineAsyncComponent(() => import('@/pages/ui/loading.vue')) },
-  { id: 'form', name: 'Form', component: defineAsyncComponent(() => import('@/pages/ui/form.vue')) },
+  { id: 'button', name: 'Button', component: defineAsyncComponent(() => import('~/pages/ui/button.vue')) },
+  { id: 'input', name: 'Input', component: defineAsyncComponent(() => import('~/pages/ui/input.vue')) },
+  { id: 'dialog', name: 'Dialog', component: defineAsyncComponent(() => import('~/pages/ui/dialog.vue')) },
+  { id: 'alert-dialog', name: 'Alert Dialog', component: defineAsyncComponent(() => import('~/pages/ui/alert-dialog.vue')) },
+  { id: 'badge', name: 'Badge', component: defineAsyncComponent(() => import('~/pages/ui/badge.vue')) },
+  { id: 'checkbox', name: 'Checkbox', component: defineAsyncComponent(() => import('~/pages/ui/checkbox.vue')) },
+  { id: 'select', name: 'Select', component: defineAsyncComponent(() => import('~/pages/ui/select.vue')) },
+
+  { id: 'panel', name: 'Panel', component: defineAsyncComponent(() => import('~/pages/ui/panel.vue')) },
+  { id: 'card', name: 'Card', component: defineAsyncComponent(() => import('~/pages/ui/card.vue')) },
+  { id: 'infinite-scroll', name: 'Infinite Scroll', component: defineAsyncComponent(() => import('~/pages/ui/infinite-scroll.vue')) },
+  { id: 'loading', name: 'Loading', component: defineAsyncComponent(() => import('~/pages/ui/loading.vue')) },
+  { id: 'form', name: 'Form', component: defineAsyncComponent(() => import('~/pages/ui/form.vue')) },
 ]
 
 // 当前组件

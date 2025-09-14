@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Panel } from '@/components/ui/panel'
+import { Panel } from '~/components/ui/panel'
 
 useHead({
   title: 'Panel - Max UI',
@@ -50,7 +50,7 @@ const disabledItems = [
 // 代码示例
 const basicCode = `<script setup>
 import { ref } from 'vue'
-import { Panel } from '@/components/ui/panel'
+import { Panel } from '~/components/ui/panel'
 
 const activePanel = ref('overview')
 const items = [
@@ -82,7 +82,7 @@ const items = [
 
 const defaultCode = `<script setup>
 import { ref } from 'vue'
-import { Panel } from '@/components/ui/panel'
+import { Panel } from '~/components/ui/panel'
 
 const activePanel = ref('home')
 const items = [
@@ -113,7 +113,7 @@ const items = [
 
 const pillsCode = `<script setup>
 import { ref } from 'vue'
-import { Panel } from '@/components/ui/panel'
+import { Panel } from '~/components/ui/panel'
 
 const activePanel = ref('dashboard')
 const items = [
@@ -144,7 +144,7 @@ const items = [
 
 const verticalCode = `<script setup>
 import { ref } from 'vue'
-import { Panel } from '@/components/ui/panel'
+import { Panel } from '~/components/ui/panel'
 
 const activePanel = ref('profile')
 const items = [
@@ -180,7 +180,7 @@ const items = [
 
 const disabledCode = `<script setup>
 import { ref } from 'vue'
-import { Panel } from '@/components/ui/panel'
+import { Panel } from '~/components/ui/panel'
 
 const activePanel = ref('active')
 const items = [

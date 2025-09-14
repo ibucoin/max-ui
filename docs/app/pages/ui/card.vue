@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import CodePreview from '@/components/CodePreview.vue'
-import Button from '@/components/ui/button/Button.vue'
-import { Card } from '@/components/ui/card'
+import CodePreview from '~/components/CodePreview.vue'
+import Button from '~/components/ui/button/Button.vue'
+import { Card } from '~/components/ui/card'
 
 useHead({
   title: 'Card - Max UI',
@@ -9,7 +9,7 @@ useHead({
 
 // 代码示例
 const basicCode = `<script setup>
-import { Card } from '@/components/ui/card'
+import { Card } from '~/components/ui/card'
   <` + `/script>
 
 <template>
@@ -44,7 +44,7 @@ import { Card } from '@/components/ui/card'
   <` + `/template>`
 
 const variantsCode = `<script setup>
-import { Card } from '@/components/ui/card'
+import { Card } from '~/components/ui/card'
   <` + `/script>
 
 <template>
@@ -97,7 +97,7 @@ import { Card } from '@/components/ui/card'
   <` + `/template>`
 
 const sizesCode = `<script setup>
-import { Card } from '@/components/ui/card'
+import { Card } from '~/components/ui/card'
   <` + `/script>
 
 <template>
@@ -150,8 +150,8 @@ import { Card } from '@/components/ui/card'
   <` + `/template>`
 
 const useCasesCode = `<script setup>
-import { Card } from '@/components/ui/card'
-import Button from '@/components/ui/button/Button.vue'
+import { Card } from '~/components/ui/card'
+import Button from '~/components/ui/button/Button.vue'
   <` + `/script>
 
 <template>

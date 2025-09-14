@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useInfiniteScroll } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
-import Loading from '@/components/ui/loading/Loading.vue'
-import { cn } from '@/lib/utils'
+import Loading from '~/components/ui/loading/Loading.vue'
+import { cn } from '~/lib/utils'
 
 export interface InfiniteScrollItem {
   id: string | number

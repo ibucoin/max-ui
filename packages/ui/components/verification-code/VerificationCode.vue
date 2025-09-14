@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useVModel } from '@vueuse/core'
 import { computed, onUnmounted, ref, watch } from 'vue'
-import Button from '@/components/ui/button/Button.vue'
-import Input from '@/components/ui/input/Input.vue'
-import { cn } from '@/lib/utils'
+import Button from '~/components/ui/button/Button.vue'
+import Input from '~/components/ui/input/Input.vue'
+import { cn } from '~/lib/utils'
 
 export interface VerificationCodeProps {
   // 验证码值

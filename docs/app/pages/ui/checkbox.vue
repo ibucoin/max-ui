@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import CodePreview from '@/components/CodePreview.vue'
-import Checkbox from '@/components/ui/checkbox/Checkbox.vue'
-import Label from '@/components/ui/label/Label.vue'
+import CodePreview from '~/components/CodePreview.vue'
+import Checkbox from '~/components/ui/checkbox/Checkbox.vue'
+import Label from '~/components/ui/label/Label.vue'
 
 useHead({
   title: 'Checkbox - Max UI',
@@ -22,7 +22,7 @@ const formData = ref({
 // 代码示例
 const basicCode = `<script setup>
 import { ref } from 'vue'
-import Checkbox from '@/components/ui/checkbox/Checkbox.vue'
+import Checkbox from '~/components/ui/checkbox/Checkbox.vue'
 
 const checked = ref(false)
 <\/script>
@@ -33,8 +33,8 @@ const checked = ref(false)
 
 const withLabelCode = `<script setup>
 import { ref } from 'vue'
-import Checkbox from '@/components/ui/checkbox/Checkbox.vue'
-import Label from '@/components/ui/label/Label.vue'
+import Checkbox from '~/components/ui/checkbox/Checkbox.vue'
+import Label from '~/components/ui/label/Label.vue'
 
 const checked = ref(false)
 <\/script>
@@ -49,8 +49,8 @@ const checked = ref(false)
 </template>`
 
 const disabledCode = `<script setup>
-import Checkbox from '@/components/ui/checkbox/Checkbox.vue'
-import Label from '@/components/ui/label/Label.vue'
+import Checkbox from '~/components/ui/checkbox/Checkbox.vue'
+import Label from '~/components/ui/label/Label.vue'
 <\/script>
 
 <template>
@@ -76,8 +76,8 @@ import Label from '@/components/ui/label/Label.vue'
 
 const formCode = `<script setup>
 import { ref } from 'vue'
-import Checkbox from '@/components/ui/checkbox/Checkbox.vue'
-import Label from '@/components/ui/label/Label.vue'
+import Checkbox from '~/components/ui/checkbox/Checkbox.vue'
+import Label from '~/components/ui/label/Label.vue'
 
 const formData = ref({
   terms: false,
